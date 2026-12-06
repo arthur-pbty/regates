@@ -3,6 +3,8 @@
 pub mod assets;
 pub mod ffv;
 pub mod model;
+pub mod niveau;
+pub mod stats;
 
 use axum::{
     extract::Request,
