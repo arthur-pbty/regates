@@ -63,6 +63,25 @@ def ecrire(nom, data, garder_contact=False):
     (OUT / nom).write_text(json.dumps(propre, ensure_ascii=False, indent=1) + "\n")
 
 
+def brut(url, nom):
+    req = urllib.request.Request(url, headers={"User-Agent": UA})
+    with urllib.request.urlopen(req, timeout=20) as r:
+        (OUT / nom).write_bytes(r.read())
+    time.sleep(1)
+
+
+def externes():
+    """Réponses des services de lieu et de météo pour le GPEN 2026 (Rade de Brest)."""
+    lat, lon, d1, d2 = 48.30, -4.40, "2026-05-14", "2026-05-16"
+    brut("https://archive-api.open-meteo.com/v1/archive?latitude=%s&longitude=%s&start_date=%s&end_date=%s"
+         "&hourly=wind_speed_10m,wind_gusts_10m,wind_direction_10m,temperature_2m&wind_speed_unit=kn"
+         "&timezone=Europe%%2FParis" % (lat, lon, d1, d2), "openmeteo_archive.json")
+    brut("https://marine-api.open-meteo.com/v1/marine?latitude=%s&longitude=%s&start_date=%s&end_date=%s"
+         "&hourly=wave_height&timezone=Europe%%2FParis" % (lat, lon, d1, d2), "openmeteo_marine.json")
+    brut("https://api-adresse.data.gouv.fr/search/?limit=1&q=22%20rue%20Yves%20Le%20Gallo%2029160%20Crozon", "ban.json")
+    (OUT / "nominatim_vide.json").write_text("[]\n")
+
+
 def main():
     OUT.mkdir(parents=True, exist_ok=True)
     ecrire("annees.json", get(f"/licencies/{LIC}/annees-pratique/"))
@@ -74,3 +93,4 @@ def main():
 
 if __name__ == "__main__":
     main()
+    externes()

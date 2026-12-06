@@ -1,7 +1,7 @@
 use async_trait::async_trait;
 use chrono::NaiveDate;
 use regates::cache::{self, Cache};
-use regates::collecte::{collecter_ffv, Fetch};
+use regates::collecte::{collecter, collecter_ffv, Fetch};
 use std::sync::Mutex;
 
 fn fx(nom: &str) -> String {
@@ -31,6 +31,18 @@ impl Fetch for FauxFetch {
         }
         if url.ends_with("/competitions/139390/") {
             return Ok(fx("competition_139390.json"));
+        }
+        if url.contains("nominatim") {
+            return Ok("[]".into());
+        }
+        if url.contains("api-adresse") {
+            return Ok(fx("ban.json"));
+        }
+        if url.contains("archive-api") {
+            return Ok(fx("openmeteo_archive.json"));
+        }
+        if url.contains("marine-api") {
+            return Ok(fx("openmeteo_marine.json"));
         }
         if url.ends_with("/epreuves/289686/resultats/") && !self.panne_epreuves {
             return Ok(fx("epreuve_289686.json"));
@@ -100,4 +112,28 @@ async fn cache_aller_retour() {
     cache::ecrire(&dir, &c).unwrap();
     assert_eq!(cache::lire(&dir).unwrap(), c);
     std::fs::remove_dir_all(&dir).unwrap();
+}
+
+#[tokio::test]
+async fn collecte_complete_avec_lieux_meteo_et_manuelles() {
+    let mut contenu = regates::contenu::contenu().unwrap();
+    contenu.manuelles = regates::contenu::charger_manuelles(
+        "[[regate]]\nnom = \"Mondial\"\ndebut = \"2026-05-14\"\nfin = \"2026-05-16\"\nlieu = \"Rimini\"\nlat = 44.06\nlon = 12.57\nbateau = \"Open Skiff\"\nplace = 9\nnb_classes = 120\ncategorie = \"international\"\n",
+    )
+    .unwrap();
+    let f = FauxFetch::default();
+    let c = collecter(&f, None, jour(2026, 12, 7), &contenu).await.unwrap();
+    assert_eq!(c.entries.len(), 17);
+    let g = gpen(&c);
+    assert_eq!(g.lieu.as_ref().unwrap().source, "ban");
+    assert_eq!(g.lieu.as_ref().unwrap().libelle, "Rade de Brest");
+    assert_eq!(g.meteo.as_ref().unwrap().len(), 3);
+    let m = c.entries.iter().find(|e| e.nom == "Mondial").unwrap();
+    assert_eq!(m.meteo.as_ref().unwrap().len(), 3);
+
+    // Une seconde collecte longtemps après ne redemande ni lieu ni météo pour les régates complètes.
+    let f2 = FauxFetch::default();
+    let c2 = collecter(&f2, Some(&c), jour(2028, 1, 15), &contenu).await.unwrap();
+    assert_eq!(gpen(&c2).meteo, g.meteo);
+    assert_eq!(f2.appels_contenant("archive-api") , 0, "{:?}", f2.appels.lock().unwrap());
 }

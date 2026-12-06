@@ -4,6 +4,8 @@ pub mod assets;
 pub mod cache;
 pub mod collecte;
 pub mod http;
+pub mod lieu;
+pub mod meteo;
 pub mod contenu;
 pub mod ffv;
 pub mod model;

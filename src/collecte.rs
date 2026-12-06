@@ -87,3 +87,39 @@ pub async fn collecter_ffv(src: &dyn Fetch, ancien: Option<&Cache>, aujourd_hui:
     entries.sort_by(|a, b| b.debut.cmp(&a.debut).then(a.epreuve_id.cmp(&b.epreuve_id)));
     Ok(Cache { entries, classements, derniere_collecte: Some(Utc::now()) })
 }
+
+/// Collecte complète : FFV, régates manuelles, puis lieux et météo manquants.
+pub async fn collecter(src: &dyn Fetch, ancien: Option<&Cache>, aujourd_hui: NaiveDate, contenu: &crate::contenu::Contenu) -> Result<Cache> {
+    let mut c = collecter_ffv(src, ancien, aujourd_hui).await?;
+    for m in &contenu.manuelles {
+        let mut m = m.clone();
+        let vieux = ancien.and_then(|a| a.entries.iter().find(|e| e.source == m.source && e.nom == m.nom && e.debut == m.debut));
+        if let Some(v) = vieux {
+            if v.lieu == m.lieu {
+                m.meteo = v.meteo.clone();
+            }
+        }
+        c.entries.push(m);
+    }
+    for e in c.entries.iter_mut() {
+        if let Some(l) = e.competition_id.and_then(|id| contenu.lieux.get(&id)) {
+            if e.lieu.as_ref() != Some(l) {
+                e.lieu = Some(l.clone());
+                e.meteo = None;
+            }
+        }
+        if e.lieu.is_none() {
+            e.lieu = crate::lieu::localiser(src, e, &contenu.lieux).await;
+        }
+        if e.meteo.is_none() && e.fin < aujourd_hui {
+            if let Some(l) = &e.lieu {
+                match crate::meteo::meteo(src, l, e.debut, e.fin).await {
+                    Ok(m) => e.meteo = m,
+                    Err(err) => eprintln!("météo {} : {err:#}", e.nom),
+                }
+            }
+        }
+    }
+    c.entries.sort_by(|a, b| b.debut.cmp(&a.debut).then(a.epreuve_id.cmp(&b.epreuve_id)));
+    Ok(c)
+}
