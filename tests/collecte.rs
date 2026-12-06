@@ -137,3 +137,9 @@ async fn collecte_complete_avec_lieux_meteo_et_manuelles() {
     assert_eq!(gpen(&c2).meteo, g.meteo);
     assert_eq!(f2.appels_contenant("archive-api") , 0, "{:?}", f2.appels.lock().unwrap());
 }
+
+#[test]
+fn client_http_constructible() {
+    assert!(regates::http::USER_AGENT.is_ascii());
+    regates::http::Http::new().expect("le client HTTP doit se construire");
+}

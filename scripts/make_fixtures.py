@@ -4,7 +4,7 @@ import json, pathlib, time, urllib.request
 
 API = "https://regates.ffvoile.fr/api"
 LIC = "1443697B"
-UA = "regates.arthurp.fr (site personnel de résultats de voile)"
+UA = "regates.arthurp.fr (site personnel de resultats de voile)"
 OUT = pathlib.Path(__file__).resolve().parent.parent / "tests" / "fixtures"
 INTERDITS = {"dateDeNaissance", "photoUrl", "commissaireResultats", "contact", "infos", "worldSailingId"}
 

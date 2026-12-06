@@ -6,7 +6,7 @@ use std::collections::HashMap;
 use std::time::{Duration, Instant};
 use tokio::sync::Mutex;
 
-pub const USER_AGENT: &str = "regates.arthurp.fr (site personnel de résultats de voile)";
+pub const USER_AGENT: &str = "regates.arthurp.fr (site personnel de resultats de voile)";
 const PAUSE: Duration = Duration::from_secs(1);
 
 #[async_trait]
