@@ -1,0 +1,296 @@
+{
+ "competitionId": 139390,
+ "competitionNom": "GPEN - CF Monotypes Habitables",
+ "planDEau": "Rade de Brest",
+ "acces": "Rade de Brest",
+ "dateDebut": "2026-05-14T00:00:00.000Z",
+ "dateFin": "2026-05-16T00:00:00.000Z",
+ "pratique": [
+  {
+   "code": "H",
+   "nom": "Habitables"
+  },
+  {
+   "code": "H",
+   "nom": "Habitables"
+  },
+  {
+   "code": "H",
+   "nom": "Habitables"
+  },
+  {
+   "code": "H",
+   "nom": "Habitables"
+  },
+  {
+   "code": "H",
+   "nom": "Habitables"
+  },
+  {
+   "code": "H",
+   "nom": "Habitables"
+  },
+  {
+   "code": "D",
+   "nom": "Dériveurs"
+  },
+  {
+   "code": "D",
+   "nom": "Dériveurs"
+  },
+  {
+   "code": "M",
+   "nom": "Multicoques de sport"
+  },
+  {
+   "code": "Q",
+   "nom": "Quillards VL"
+  },
+  {
+   "code": "Q",
+   "nom": "Quillards VL"
+  },
+  {
+   "code": "Q",
+   "nom": "Quillards VL"
+  },
+  {
+   "code": "H",
+   "nom": "Habitables"
+  },
+  {
+   "code": "H",
+   "nom": "Habitables"
+  },
+  {
+   "code": "Q",
+   "nom": "Quillards VL"
+  }
+ ],
+ "bateaux": [
+  {
+   "code": "570",
+   "nom": "Open 5.70",
+   "interserie": false,
+   "pratique": {
+    "code": "H",
+    "nom": "Habitables"
+   }
+  },
+  {
+   "code": "BF24",
+   "nom": "FIRST 24",
+   "interserie": false,
+   "pratique": {
+    "code": "H",
+    "nom": "Habitables"
+   }
+  },
+  {
+   "code": "COR",
+   "nom": "Corsaire",
+   "interserie": false,
+   "pratique": {
+    "code": "H",
+    "nom": "Habitables"
+   }
+  },
+  {
+   "code": "FIG3",
+   "nom": "Figaro Bénéteau 3",
+   "interserie": false,
+   "pratique": {
+    "code": "H",
+    "nom": "Habitables"
+   }
+  },
+  {
+   "code": "J80",
+   "nom": "J80",
+   "interserie": false,
+   "pratique": {
+    "code": "H",
+    "nom": "Habitables"
+   }
+  },
+  {
+   "code": "MUSC",
+   "nom": "Muscadet",
+   "interserie": false,
+   "pratique": {
+    "code": "H",
+    "nom": "Habitables"
+   }
+  },
+  {
+   "code": "BIRD",
+   "nom": "BIRDYFISH",
+   "interserie": false,
+   "pratique": {
+    "code": "D",
+    "nom": "Dériveurs"
+   }
+  },
+  {
+   "code": "WASP",
+   "nom": "WASZP",
+   "interserie": false,
+   "pratique": {
+    "code": "D",
+    "nom": "Dériveurs"
+   }
+  },
+  {
+   "code": "DI24",
+   "nom": "Diam 24",
+   "interserie": false,
+   "pratique": {
+    "code": "M",
+    "nom": "Multicoques de sport"
+   }
+  },
+  {
+   "code": "495",
+   "nom": "Néo 4.95",
+   "interserie": false,
+   "pratique": {
+    "code": "Q",
+    "nom": "Quillards VL"
+   }
+  },
+  {
+   "code": "INQ",
+   "nom": "Intersérie Quillard TEMPS COMPENSE",
+   "interserie": true,
+   "pratique": {
+    "code": "Q",
+    "nom": "Quillards VL"
+   }
+  },
+  {
+   "code": "MIJI",
+   "nom": "Mini JI",
+   "interserie": false,
+   "pratique": {
+    "code": "Q",
+    "nom": "Quillards VL"
+   }
+  },
+  {
+   "code": "OSIR",
+   "nom": "OSIRIS HABITABLE",
+   "interserie": true,
+   "pratique": {
+    "code": "H",
+    "nom": "Habitables"
+   }
+  },
+  {
+   "code": "M2K",
+   "nom": "Multi 2000 / Multicoque Habitable",
+   "interserie": true,
+   "pratique": {
+    "code": "H",
+    "nom": "Habitables"
+   }
+  },
+  {
+   "code": "OP50",
+   "nom": "Open 500",
+   "interserie": false,
+   "pratique": {
+    "code": "Q",
+    "nom": "Quillards VL"
+   }
+  }
+ ],
+ "grades": [
+  {
+   "grade": "3",
+   "nom": "Grade 3",
+   "classe": "3",
+   "ordre": 4
+  },
+  {
+   "grade": "5A",
+   "nom": "Grade 5A",
+   "classe": "5",
+   "ordre": 10
+  },
+  {
+   "grade": "4",
+   "nom": "Grade 4",
+   "classe": "4",
+   "ordre": 5
+  }
+ ],
+ "formats": [
+  {
+   "code": "TO",
+   "nom": "Parcours Construit"
+  },
+  {
+   "code": "CM",
+   "nom": "Mixte (P.C. + Cotier + Large)"
+  }
+ ],
+ "jurySansAppel": {
+  "demande": false,
+  "statut": {
+   "code": 7,
+   "nom": "Inutile"
+  }
+ },
+ "nbRonds": null,
+ "avecResultats": true,
+ "club": {
+  "code": "29117",
+  "nom": "AGPEN",
+  "adresse": {
+   "adresse": "AGPEN, c/o ULAMIR 22 rue Yves LE GALLO",
+   "complement": null,
+   "codePostal": "29160",
+   "ville": "CROZON",
+   "pays": null
+  }
+ },
+ "cdv": {
+  "code": "29000",
+  "nom": "CDV DU FINISTERE",
+  "nomCourt": "29",
+  "adresse": {
+   "adresse": "1 RUE DE KERBRIANT",
+   "complement": null,
+   "codePostal": "29200",
+   "ville": "BREST",
+   "pays": "FRANCE"
+  }
+ },
+ "ligue": {
+  "code": "05",
+  "nom": "BRETAGNE",
+  "nomCourt": "BRE",
+  "adresse": {
+   "adresse": "1 RUE DE KERBRIANT, ESPACE JO ANCEL",
+   "complement": null,
+   "codePostal": "29200",
+   "ville": "BREST",
+   "pays": "FRANCE"
+  }
+ },
+ "siteInscription": null,
+ "siteAvisDeCourse": "",
+ "adresse": {
+  "adresse": "AGPEN",
+  "complement": "c/o ULAMIR 22 rue Yves LE GALL",
+  "codePostal": "29160",
+  "ville": "CROZON",
+  "pays": null
+ },
+ "competitionValide": true,
+ "competitionStatut": "VALIDEE",
+ "conventionArbitrage": false,
+ "contact": {
+  "siteWeb": "https://www.agpen.fr"
+ }
+}

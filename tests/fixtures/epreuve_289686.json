@@ -1,0 +1,300 @@
+{
+ "epreuveId": 289686,
+ "competitionId": 139390,
+ "epreuveNom": "GPEN - CF Open 570",
+ "dateDebut": "2026-05-14T00:00:00.000Z",
+ "dateFin": "2026-05-16T00:00:00.000Z",
+ "grade": "3",
+ "bateau": {
+  "code": "570",
+  "nom": "Open 5.70",
+  "interserie": false,
+  "pratique": {
+   "code": "H",
+   "nom": "Habitables"
+  }
+ },
+ "categoriePublic": {
+  "code": "T",
+  "nom": "Tous publics"
+ },
+ "publicite": {
+  "code": "B",
+  "nom": "niveau B            "
+ },
+ "forme": {
+  "code": "TO",
+  "nom": "Parcours Construit"
+ },
+ "niveau": {
+  "code": "FP",
+  "nom": "Championnat de France de Pratique"
+ },
+ "resultats": [
+  {
+   "resultatId": 215477,
+   "resultatFichierId": 128130,
+   "resultatNom": "Open 5.70",
+   "nbClasses": 15,
+   "nbManches": 10,
+   "exclus": false,
+   "sexe": null,
+   "nbEquipages": 15,
+   "nbFrancais": null,
+   "nbNations": null,
+   "rangFrance": null,
+   "lienVerification": null,
+   "dateTransmission": "2026-05-16T17:29:29.000Z",
+   "details": [
+    {
+     "resultatDetailBateauId": 2494589,
+     "noVoile": "FRA317",
+     "nomBateau": "Hydrophobic",
+     "place": "1",
+     "placeOrdre": 1,
+     "nbPoints": "24",
+     "detailManches": "(DSQ, 1, 1, 11, 3, 1, 4, 1, 1, 1)",
+     "invite": false,
+     "osirisCertificatId": null,
+     "bateau": null,
+     "codeBateau": "570",
+     "nation": "FRA",
+     "equipe": [
+      {
+       "nom": "ANONYME",
+       "prenom": "X",
+       "noLicence": "0000000X",
+       "genre": "F",
+       "nation": "FRA",
+       "categorieAge": {
+        "id": 361,
+        "code": "C",
+        "abreviation": "CAD",
+        "nom": "Cadet",
+        "groupe": "Jeune",
+        "ageMin": 15,
+        "ageMax": 18,
+        "ordre": 4
+       },
+       "club": {
+        "code": "33003",
+        "nom": "CV ARCACHON"
+       },
+       "cdv": {
+        "code": "33000",
+        "nom": "CDV GIRONDE",
+        "nomCourt": "33"
+       },
+       "ligue": {
+        "code": "892",
+        "nom": "NOUVELLE AQUITAINE",
+        "nomCourt": "NAQ"
+       },
+       "role": {
+        "code": "S",
+        "nom": "Skipper",
+        "ordre": 1
+       }
+      },
+      {
+       "nom": "ANONYME",
+       "prenom": "X",
+       "noLicence": "0000000X",
+       "genre": "M",
+       "nation": "FRA",
+       "categorieAge": {
+        "id": 363,
+        "code": "J",
+        "abreviation": "JUN",
+        "nom": "Junior",
+        "groupe": "Adulte",
+        "ageMin": 19,
+        "ageMax": 21,
+        "ordre": 5
+       },
+       "club": {
+        "code": "33018",
+        "nom": "CV PYLA SUR MER"
+       },
+       "cdv": {
+        "code": "33000",
+        "nom": "CDV GIRONDE",
+        "nomCourt": "33"
+       },
+       "ligue": {
+        "code": "892",
+        "nom": "NOUVELLE AQUITAINE",
+        "nomCourt": "NAQ"
+       },
+       "role": {
+        "code": "E",
+        "nom": "Equipier",
+        "ordre": 4
+       }
+      },
+      {
+       "nom": "PUECHBERTY",
+       "prenom": "ARTHUR",
+       "noLicence": "1443697B",
+       "genre": "M",
+       "nation": "FRA",
+       "categorieAge": {
+        "id": 363,
+        "code": "J",
+        "abreviation": "JUN",
+        "nom": "Junior",
+        "groupe": "Adulte",
+        "ageMin": 19,
+        "ageMax": 21,
+        "ordre": 5
+       },
+       "club": {
+        "code": "33008",
+        "nom": "CV CAZAUX LAC"
+       },
+       "cdv": {
+        "code": "33000",
+        "nom": "CDV GIRONDE",
+        "nomCourt": "33"
+       },
+       "ligue": {
+        "code": "892",
+        "nom": "NOUVELLE AQUITAINE",
+        "nomCourt": "NAQ"
+       },
+       "role": {
+        "code": "E",
+        "nom": "Equipier",
+        "ordre": 4
+       }
+      }
+     ]
+    },
+    {
+     "resultatDetailBateauId": 2494590,
+     "noVoile": "FRA0",
+     "nomBateau": "Bateau",
+     "place": "2",
+     "placeOrdre": 2,
+     "nbPoints": "31",
+     "detailManches": "(4, 5, 2, 4, 1, 2, 1, 7, 5, 11)",
+     "invite": false,
+     "osirisCertificatId": null,
+     "bateau": null,
+     "codeBateau": "570",
+     "nation": "FRA",
+     "equipe": [
+      {
+       "nom": "ANONYME",
+       "prenom": "X",
+       "noLicence": "0000000X",
+       "genre": "M",
+       "nation": "FRA",
+       "categorieAge": {
+        "id": 361,
+        "code": "C",
+        "abreviation": "CAD",
+        "nom": "Cadet",
+        "groupe": "Jeune",
+        "ageMin": 15,
+        "ageMax": 18,
+        "ordre": 4
+       },
+       "club": {
+        "code": "29039",
+        "nom": "CN ROSCOFF"
+       },
+       "cdv": {
+        "code": "29000",
+        "nom": "CDV DU FINISTERE",
+        "nomCourt": "29"
+       },
+       "ligue": {
+        "code": "05",
+        "nom": "BRETAGNE",
+        "nomCourt": "BRE"
+       },
+       "role": {
+        "code": "S",
+        "nom": "Skipper",
+        "ordre": 1
+       }
+      },
+      {
+       "nom": "ANONYME",
+       "prenom": "X",
+       "noLicence": "0000000X",
+       "genre": "M",
+       "nation": "FRA",
+       "categorieAge": {
+        "id": 363,
+        "code": "J",
+        "abreviation": "JUN",
+        "nom": "Junior",
+        "groupe": "Adulte",
+        "ageMin": 19,
+        "ageMax": 21,
+        "ordre": 5
+       },
+       "club": {
+        "code": "29121",
+        "nom": "BBN"
+       },
+       "cdv": {
+        "code": "29000",
+        "nom": "CDV DU FINISTERE",
+        "nomCourt": "29"
+       },
+       "ligue": {
+        "code": "05",
+        "nom": "BRETAGNE",
+        "nomCourt": "BRE"
+       },
+       "role": {
+        "code": "E",
+        "nom": "Equipier",
+        "ordre": 4
+       }
+      },
+      {
+       "nom": "ANONYME",
+       "prenom": "X",
+       "noLicence": "0000000X",
+       "genre": "M",
+       "nation": "FRA",
+       "categorieAge": {
+        "id": 363,
+        "code": "J",
+        "abreviation": "JUN",
+        "nom": "Junior",
+        "groupe": "Adulte",
+        "ageMin": 19,
+        "ageMax": 21,
+        "ordre": 5
+       },
+       "club": {
+        "code": "29039",
+        "nom": "CN ROSCOFF"
+       },
+       "cdv": {
+        "code": "29000",
+        "nom": "CDV DU FINISTERE",
+        "nomCourt": "29"
+       },
+       "ligue": {
+        "code": "05",
+        "nom": "BRETAGNE",
+        "nomCourt": "BRE"
+       },
+       "role": {
+        "code": "E",
+        "nom": "Equipier",
+        "ordre": 4
+       }
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

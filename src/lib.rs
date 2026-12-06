@@ -1,6 +1,8 @@
 //! regates.arthurp.fr : toutes les régates d'Arthur Puechberty.
 
 pub mod assets;
+pub mod ffv;
+pub mod model;
 
 use axum::{
     extract::Request,

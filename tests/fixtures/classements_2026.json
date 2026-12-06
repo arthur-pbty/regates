@@ -1,0 +1,288 @@
+{
+ "classementIndividuelNational": {
+  "annee": 2026,
+  "nbClasses": 32341,
+  "nbPoints": 2502,
+  "placeNonFiltree": 964,
+  "nom": "PUECHBERTY",
+  "prenom": "ARTHUR",
+  "noLicence": "1443697B",
+  "genre": "M",
+  "club": {
+   "code": "33008",
+   "nom": "CV CAZAUX LAC"
+  },
+  "cdv": {
+   "code": "33000",
+   "nom": "CDV GIRONDE",
+   "nomCourt": "33"
+  },
+  "ligue": {
+   "code": "892",
+   "nom": "NOUVELLE AQUITAINE",
+   "nomCourt": "NAQ"
+  },
+  "catAge": {
+   "id": 363,
+   "code": "J",
+   "abreviation": "JUN",
+   "nom": "Junior",
+   "groupe": "Adulte",
+   "ageMin": 19,
+   "ageMax": 21,
+   "ordre": 5
+  },
+  "indicePerformance": 52.1
+ },
+ "classementsIndividuelsRegionaux": [
+  {
+   "annee": 2026,
+   "nbClasses": 1477,
+   "nbPoints": 1635,
+   "placeNonFiltree": 101,
+   "nom": "PUECHBERTY",
+   "prenom": "ARTHUR",
+   "noLicence": "1443697B",
+   "genre": "M",
+   "club": {
+    "code": "33008",
+    "nom": "CV CAZAUX LAC"
+   },
+   "cdv": {
+    "code": "33000",
+    "nom": "CDV GIRONDE",
+    "nomCourt": "33"
+   },
+   "ligue": {
+    "code": "892",
+    "nom": "NOUVELLE AQUITAINE",
+    "nomCourt": "NAQ"
+   },
+   "catAge": {
+    "id": 363,
+    "code": "J",
+    "abreviation": "JUN",
+    "nom": "Junior",
+    "groupe": "Adulte",
+    "ageMin": 19,
+    "ageMax": 21,
+    "ordre": 5
+   },
+   "pratique": {
+    "code": "H",
+    "nom": "Habitables"
+   },
+   "indiceMobilisation": 54.5
+  },
+  {
+   "annee": 2026,
+   "nbClasses": 582,
+   "nbPoints": 921,
+   "placeNonFiltree": 120,
+   "nom": "PUECHBERTY",
+   "prenom": "ARTHUR",
+   "noLicence": "1443697B",
+   "genre": "M",
+   "club": {
+    "code": "33008",
+    "nom": "CV CAZAUX LAC"
+   },
+   "cdv": {
+    "code": "33000",
+    "nom": "CDV GIRONDE",
+    "nomCourt": "33"
+   },
+   "ligue": {
+    "code": "892",
+    "nom": "NOUVELLE AQUITAINE",
+    "nomCourt": "NAQ"
+   },
+   "catAge": {
+    "id": 363,
+    "code": "J",
+    "abreviation": "JUN",
+    "nom": "Junior",
+    "groupe": "Adulte",
+    "ageMin": 19,
+    "ageMax": 21,
+    "ordre": 5
+   },
+   "pratique": {
+    "code": "D",
+    "nom": "Dériveurs"
+   },
+   "indiceMobilisation": 18.2
+  }
+ ],
+ "classementsClasses": [
+  {
+   "annee": 2026,
+   "nbClasses": 196,
+   "nbPoints": 1500,
+   "placeNonFiltree": 20,
+   "nom": "PUECHBERTY",
+   "prenom": "ARTHUR",
+   "noLicence": "1443697B",
+   "genre": "M",
+   "club": {
+    "code": "33008",
+    "nom": "CV CAZAUX LAC"
+   },
+   "cdv": {
+    "code": "33000",
+    "nom": "CDV GIRONDE",
+    "nomCourt": "33"
+   },
+   "ligue": {
+    "code": "892",
+    "nom": "NOUVELLE AQUITAINE",
+    "nomCourt": "NAQ"
+   },
+   "catAge": {
+    "id": 363,
+    "code": "J",
+    "abreviation": "JUN",
+    "nom": "Junior",
+    "groupe": "Adulte",
+    "ageMin": 19,
+    "ageMax": 21,
+    "ordre": 5
+   },
+   "bateau": {
+    "code": "570",
+    "nom": "Open 5.70",
+    "interserie": false,
+    "pratique": {
+     "code": "H",
+     "nom": "Habitables"
+    }
+   }
+  },
+  {
+   "annee": 2026,
+   "nbClasses": 637,
+   "nbPoints": 430,
+   "placeNonFiltree": 223,
+   "nom": "PUECHBERTY",
+   "prenom": "ARTHUR",
+   "noLicence": "1443697B",
+   "genre": "M",
+   "club": {
+    "code": "33008",
+    "nom": "CV CAZAUX LAC"
+   },
+   "cdv": {
+    "code": "33000",
+    "nom": "CDV GIRONDE",
+    "nomCourt": "33"
+   },
+   "ligue": {
+    "code": "892",
+    "nom": "NOUVELLE AQUITAINE",
+    "nomCourt": "NAQ"
+   },
+   "catAge": {
+    "id": 363,
+    "code": "J",
+    "abreviation": "JUN",
+    "nom": "Junior",
+    "groupe": "Adulte",
+    "ageMin": 19,
+    "ageMax": 21,
+    "ordre": 5
+   },
+   "bateau": {
+    "code": "J70",
+    "nom": "J70",
+    "interserie": false,
+    "pratique": {
+     "code": "H",
+     "nom": "Habitables"
+    }
+   }
+  },
+  {
+   "annee": 2026,
+   "nbClasses": 984,
+   "nbPoints": 814,
+   "placeNonFiltree": 239,
+   "nom": "PUECHBERTY",
+   "prenom": "ARTHUR",
+   "noLicence": "1443697B",
+   "genre": "M",
+   "club": {
+    "code": "33008",
+    "nom": "CV CAZAUX LAC"
+   },
+   "cdv": {
+    "code": "33000",
+    "nom": "CDV GIRONDE",
+    "nomCourt": "33"
+   },
+   "ligue": {
+    "code": "892",
+    "nom": "NOUVELLE AQUITAINE",
+    "nomCourt": "NAQ"
+   },
+   "catAge": {
+    "id": 363,
+    "code": "J",
+    "abreviation": "JUN",
+    "nom": "Junior",
+    "groupe": "Adulte",
+    "ageMin": 19,
+    "ageMax": 21,
+    "ordre": 5
+   },
+   "bateau": {
+    "code": "LAR",
+    "nom": "ILCA 6",
+    "interserie": false,
+    "pratique": {
+     "code": "D",
+     "nom": "Dériveurs"
+    }
+   }
+  }
+ ],
+ "classementOsirisLicencie": {
+  "annee": 2026,
+  "nbClasses": 2178,
+  "nbPoints": 128.8,
+  "placeNonFiltree": 835,
+  "nom": "PUECHBERTY",
+  "prenom": "ARTHUR",
+  "noLicence": "1443697B",
+  "genre": "M",
+  "club": {
+   "code": "33008",
+   "nom": "CV CAZAUX LAC"
+  },
+  "cdv": {
+   "code": "33000",
+   "nom": "CDV GIRONDE",
+   "nomCourt": "33"
+  },
+  "ligue": {
+   "code": "892",
+   "nom": "NOUVELLE AQUITAINE",
+   "nomCourt": "NAQ"
+  },
+  "catAge": {
+   "id": 363,
+   "code": "J",
+   "abreviation": "JUN",
+   "nom": "Junior",
+   "groupe": "Adulte",
+   "ageMin": 19,
+   "ageMax": 21,
+   "ordre": 5
+  },
+  "facade": {
+   "code": "4",
+   "nom": "Intérieur"
+  }
+ },
+ "classementOsirisBateauSkipper": null,
+ "classementInternational": null
+}

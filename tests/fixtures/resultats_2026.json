@@ -1,0 +1,802 @@
+[
+ {
+  "annee": 2026,
+  "noLicence": "1443697B",
+  "nom": "PUECHBERTY",
+  "prenom": "ARTHUR",
+  "genre": "M",
+  "competitionId": 138096,
+  "epreuveId": 287660,
+  "resultatId": 220256,
+  "resultatDetailId": 5274149,
+  "dateDebut": "2026-10-17T00:00:00.000Z",
+  "dateFin": "2026-10-23T00:00:00.000Z",
+  "competitionNom": "Championnat du Monde SB20",
+  "grade": "2",
+  "niveau": {
+   "code": "IN",
+   "nom": "Internationale en France"
+  },
+  "bateau": {
+   "code": "SB20",
+   "nom": "SB20",
+   "interserie": false,
+   "pratique": {
+    "code": "H",
+    "nom": "Habitables"
+   }
+  },
+  "typeBateau": null,
+  "clubOrganisateur": {
+   "code": "83050",
+   "nom": "COYCH"
+  },
+  "cdvClubOrganisateur": {
+   "code": "83000",
+   "nom": "CDV DU VAR",
+   "nomCourt": "83"
+  },
+  "ligueClubOrganisateur": {
+   "code": "112",
+   "nom": "SUD",
+   "nomCourt": "SUD"
+  },
+  "place": "48",
+  "nbClasses": 66,
+  "nbPoints": "219",
+  "exclu": false,
+  "receptionHorsDelai": false,
+  "nbCoureursHorsQuota": false,
+  "noVoile": "FRA3580"
+ },
+ {
+  "annee": 2026,
+  "noLicence": "1443697B",
+  "nom": "PUECHBERTY",
+  "prenom": "ARTHUR",
+  "genre": "M",
+  "competitionId": 141378,
+  "epreuveId": 293093,
+  "resultatId": 219763,
+  "resultatDetailId": 5261934,
+  "dateDebut": "2026-10-10T00:00:00.000Z",
+  "dateFin": "2026-10-11T00:00:00.000Z",
+  "competitionNom": "SB20 HYERES PRE WORLD",
+  "grade": "5A",
+  "niveau": {
+   "code": "N",
+   "nom": "Nationale"
+  },
+  "bateau": {
+   "code": "SB2O",
+   "nom": "SB20",
+   "interserie": false,
+   "pratique": {
+    "code": "Q",
+    "nom": "Quillards VL"
+   }
+  },
+  "typeBateau": null,
+  "clubOrganisateur": {
+   "code": "83050",
+   "nom": "COYCH"
+  },
+  "cdvClubOrganisateur": {
+   "code": "83000",
+   "nom": "CDV DU VAR",
+   "nomCourt": "83"
+  },
+  "ligueClubOrganisateur": {
+   "code": "112",
+   "nom": "SUD",
+   "nomCourt": "SUD"
+  },
+  "place": "22",
+  "nbClasses": 25,
+  "nbPoints": "132",
+  "exclu": false,
+  "receptionHorsDelai": false,
+  "nbCoureursHorsQuota": false,
+  "noVoile": "FRA3580"
+ },
+ {
+  "annee": 2026,
+  "noLicence": "1443697B",
+  "nom": "PUECHBERTY",
+  "prenom": "ARTHUR",
+  "genre": "M",
+  "competitionId": 147348,
+  "epreuveId": 302199,
+  "resultatId": 218621,
+  "resultatDetailId": 5230782,
+  "dateDebut": "2026-09-12T00:00:00.000Z",
+  "dateFin": "2026-09-13T00:00:00.000Z",
+  "competitionNom": "Hyeres SB20 Regatta",
+  "grade": "5A",
+  "niveau": {
+   "code": "N",
+   "nom": "Nationale"
+  },
+  "bateau": {
+   "code": "SB2O",
+   "nom": "SB20",
+   "interserie": false,
+   "pratique": {
+    "code": "Q",
+    "nom": "Quillards VL"
+   }
+  },
+  "typeBateau": null,
+  "clubOrganisateur": {
+   "code": "83050",
+   "nom": "COYCH"
+  },
+  "cdvClubOrganisateur": {
+   "code": "83000",
+   "nom": "CDV DU VAR",
+   "nomCourt": "83"
+  },
+  "ligueClubOrganisateur": {
+   "code": "112",
+   "nom": "SUD",
+   "nomCourt": "SUD"
+  },
+  "place": "10",
+  "nbClasses": 15,
+  "nbPoints": "64",
+  "exclu": false,
+  "receptionHorsDelai": false,
+  "nbCoureursHorsQuota": false,
+  "noVoile": "FRA3580"
+ },
+ {
+  "annee": 2026,
+  "noLicence": "1443697B",
+  "nom": "PUECHBERTY",
+  "prenom": "ARTHUR",
+  "genre": "M",
+  "competitionId": 139510,
+  "epreuveId": 289901,
+  "resultatId": 218395,
+  "resultatDetailId": 5224013,
+  "dateDebut": "2026-09-06T00:00:00.000Z",
+  "dateFin": "2026-09-06T00:00:00.000Z",
+  "competitionNom": "Championnat Bananes 5",
+  "grade": "5C",
+  "niveau": {
+   "code": "CL",
+   "nom": "Club ou locale"
+  },
+  "bateau": {
+   "code": "OSIR",
+   "nom": "OSIRIS HABITABLE",
+   "interserie": true,
+   "pratique": {
+    "code": "H",
+    "nom": "Habitables"
+   }
+  },
+  "typeBateau": "SB20",
+  "clubOrganisateur": {
+   "code": "33003",
+   "nom": "CV ARCACHON"
+  },
+  "cdvClubOrganisateur": {
+   "code": "33000",
+   "nom": "CDV GIRONDE",
+   "nomCourt": "33"
+  },
+  "ligueClubOrganisateur": {
+   "code": "892",
+   "nom": "NOUVELLE AQUITAINE",
+   "nomCourt": "NAQ"
+  },
+  "place": "5",
+  "nbClasses": 6,
+  "nbPoints": "5",
+  "exclu": false,
+  "receptionHorsDelai": false,
+  "nbCoureursHorsQuota": false,
+  "noVoile": "FRA3580"
+ },
+ {
+  "annee": 2026,
+  "noLicence": "1443697B",
+  "nom": "PUECHBERTY",
+  "prenom": "ARTHUR",
+  "genre": "M",
+  "competitionId": 139403,
+  "epreuveId": 289727,
+  "resultatId": 218189,
+  "resultatDetailId": 5218867,
+  "dateDebut": "2026-08-23T00:00:00.000Z",
+  "dateFin": "2026-08-27T00:00:00.000Z",
+  "competitionNom": "Chpt de France Jeunes Solitaire Equipage Part 2",
+  "grade": "3",
+  "niveau": {
+   "code": "FJ",
+   "nom": "Championnat de France Jeune"
+  },
+  "bateau": {
+   "code": "J70",
+   "nom": "J70",
+   "interserie": false,
+   "pratique": {
+    "code": "H",
+    "nom": "Habitables"
+   }
+  },
+  "typeBateau": null,
+  "clubOrganisateur": {
+   "code": "13020",
+   "nom": "CV MARTIGUES"
+  },
+  "cdvClubOrganisateur": {
+   "code": "13000",
+   "nom": "CDV BOUCHES DU RHONE",
+   "nomCourt": "13"
+  },
+  "ligueClubOrganisateur": {
+   "code": "112",
+   "nom": "SUD",
+   "nomCourt": "SUD"
+  },
+  "place": "20",
+  "nbClasses": 24,
+  "nbPoints": "50",
+  "exclu": false,
+  "receptionHorsDelai": false,
+  "nbCoureursHorsQuota": false,
+  "noVoile": "FRA14"
+ },
+ {
+  "annee": 2026,
+  "noLicence": "1443697B",
+  "nom": "PUECHBERTY",
+  "prenom": "ARTHUR",
+  "genre": "M",
+  "competitionId": 139413,
+  "epreuveId": 289752,
+  "resultatId": 218174,
+  "resultatDetailId": 5218370,
+  "dateDebut": "2026-08-18T00:00:00.000Z",
+  "dateFin": "2026-08-22T00:00:00.000Z",
+  "competitionNom": "Chpt de France Jeunes Solitaire Equipage Part 1",
+  "grade": "3",
+  "niveau": {
+   "code": "FJ",
+   "nom": "Championnat de France Jeune"
+  },
+  "bateau": {
+   "code": "570",
+   "nom": "Open 5.70",
+   "interserie": false,
+   "pratique": {
+    "code": "H",
+    "nom": "Habitables"
+   }
+  },
+  "typeBateau": null,
+  "clubOrganisateur": {
+   "code": "13020",
+   "nom": "CV MARTIGUES"
+  },
+  "cdvClubOrganisateur": {
+   "code": "13000",
+   "nom": "CDV BOUCHES DU RHONE",
+   "nomCourt": "13"
+  },
+  "ligueClubOrganisateur": {
+   "code": "112",
+   "nom": "SUD",
+   "nomCourt": "SUD"
+  },
+  "place": "3",
+  "nbClasses": 11,
+  "nbPoints": "38",
+  "exclu": false,
+  "receptionHorsDelai": false,
+  "nbCoureursHorsQuota": false,
+  "noVoile": "FRA270"
+ },
+ {
+  "annee": 2026,
+  "noLicence": "1443697B",
+  "nom": "PUECHBERTY",
+  "prenom": "ARTHUR",
+  "genre": "M",
+  "competitionId": 140564,
+  "epreuveId": 291818,
+  "resultatId": 217826,
+  "resultatDetailId": 5209594,
+  "dateDebut": "2026-08-05T00:00:00.000Z",
+  "dateFin": "2026-08-05T00:00:00.000Z",
+  "competitionNom": "Régate de Bassin Aquarelle /Les voiles d'Emeraude",
+  "grade": "5A",
+  "niveau": {
+   "code": "CL",
+   "nom": "Club ou locale"
+  },
+  "bateau": {
+   "code": "IND",
+   "nom": "Intersérie Dériveur TEMPS COMPENSE",
+   "interserie": true,
+   "pratique": {
+    "code": "D",
+    "nom": "Dériveurs"
+   }
+  },
+  "typeBateau": "Laser Radial",
+  "clubOrganisateur": {
+   "code": "22014",
+   "nom": "CN SAINT JACUT"
+  },
+  "cdvClubOrganisateur": {
+   "code": "22000",
+   "nom": "CDV COTES D'ARMOR",
+   "nomCourt": "22"
+  },
+  "ligueClubOrganisateur": {
+   "code": "05",
+   "nom": "BRETAGNE",
+   "nomCourt": "BRE"
+  },
+  "place": "3",
+  "nbClasses": 4,
+  "nbPoints": "6",
+  "exclu": true,
+  "receptionHorsDelai": false,
+  "nbCoureursHorsQuota": true,
+  "noVoile": "FRA11"
+ },
+ {
+  "annee": 2026,
+  "noLicence": "1443697B",
+  "nom": "PUECHBERTY",
+  "prenom": "ARTHUR",
+  "genre": "M",
+  "competitionId": 140355,
+  "epreuveId": 291530,
+  "resultatId": 217809,
+  "resultatDetailId": 5209548,
+  "dateDebut": "2026-08-04T00:00:00.000Z",
+  "dateFin": "2026-08-04T00:00:00.000Z",
+  "competitionNom": "Régate de Club Juvamine",
+  "grade": "5A",
+  "niveau": {
+   "code": "CL",
+   "nom": "Club ou locale"
+  },
+  "bateau": {
+   "code": "IND",
+   "nom": "Intersérie Dériveur TEMPS COMPENSE",
+   "interserie": true,
+   "pratique": {
+    "code": "D",
+    "nom": "Dériveurs"
+   }
+  },
+  "typeBateau": "Laser Radial",
+  "clubOrganisateur": {
+   "code": "22014",
+   "nom": "CN SAINT JACUT"
+  },
+  "cdvClubOrganisateur": {
+   "code": "22000",
+   "nom": "CDV COTES D'ARMOR",
+   "nomCourt": "22"
+  },
+  "ligueClubOrganisateur": {
+   "code": "05",
+   "nom": "BRETAGNE",
+   "nomCourt": "BRE"
+  },
+  "place": "2",
+  "nbClasses": 3,
+  "nbPoints": "4",
+  "exclu": true,
+  "receptionHorsDelai": false,
+  "nbCoureursHorsQuota": true,
+  "noVoile": "FRA11"
+ },
+ {
+  "annee": 2026,
+  "noLicence": "1443697B",
+  "nom": "PUECHBERTY",
+  "prenom": "ARTHUR",
+  "genre": "M",
+  "competitionId": 139613,
+  "epreuveId": 300787,
+  "resultatId": 216412,
+  "resultatDetailId": 5168564,
+  "dateDebut": "2026-06-06T00:00:00.000Z",
+  "dateFin": "2026-06-07T00:00:00.000Z",
+  "competitionNom": "COUPE REGION NOUVELLE AQUITAINE",
+  "grade": "5A",
+  "niveau": {
+   "code": "L",
+   "nom": "Régionale ou ligue"
+  },
+  "bateau": {
+   "code": "LAR",
+   "nom": "ILCA 6",
+   "interserie": false,
+   "pratique": {
+    "code": "D",
+    "nom": "Dériveurs"
+   }
+  },
+  "typeBateau": null,
+  "clubOrganisateur": {
+   "code": "33006",
+   "nom": "CVBCM"
+  },
+  "cdvClubOrganisateur": {
+   "code": "33000",
+   "nom": "CDV GIRONDE",
+   "nomCourt": "33"
+  },
+  "ligueClubOrganisateur": {
+   "code": "892",
+   "nom": "NOUVELLE AQUITAINE",
+   "nomCourt": "NAQ"
+  },
+  "place": "5",
+  "nbClasses": 22,
+  "nbPoints": "12",
+  "exclu": false,
+  "receptionHorsDelai": false,
+  "nbCoureursHorsQuota": false,
+  "noVoile": "FRA220610"
+ },
+ {
+  "annee": 2026,
+  "noLicence": "1443697B",
+  "nom": "PUECHBERTY",
+  "prenom": "ARTHUR",
+  "genre": "M",
+  "competitionId": 139390,
+  "epreuveId": 289686,
+  "resultatId": 215477,
+  "resultatDetailId": 5143158,
+  "dateDebut": "2026-05-14T00:00:00.000Z",
+  "dateFin": "2026-05-16T00:00:00.000Z",
+  "competitionNom": "GPEN - CF Monotypes Habitables",
+  "grade": "3",
+  "niveau": {
+   "code": "FP",
+   "nom": "Championnat de France de Pratique"
+  },
+  "bateau": {
+   "code": "570",
+   "nom": "Open 5.70",
+   "interserie": false,
+   "pratique": {
+    "code": "H",
+    "nom": "Habitables"
+   }
+  },
+  "typeBateau": null,
+  "clubOrganisateur": {
+   "code": "29117",
+   "nom": "AGPEN"
+  },
+  "cdvClubOrganisateur": {
+   "code": "29000",
+   "nom": "CDV DU FINISTERE",
+   "nomCourt": "29"
+  },
+  "ligueClubOrganisateur": {
+   "code": "05",
+   "nom": "BRETAGNE",
+   "nomCourt": "BRE"
+  },
+  "place": "1",
+  "nbClasses": 15,
+  "nbPoints": "24",
+  "exclu": false,
+  "receptionHorsDelai": false,
+  "nbCoureursHorsQuota": false,
+  "noVoile": "FRA317"
+ },
+ {
+  "annee": 2026,
+  "noLicence": "1443697B",
+  "nom": "PUECHBERTY",
+  "prenom": "ARTHUR",
+  "genre": "M",
+  "competitionId": 139748,
+  "epreuveId": 290431,
+  "resultatId": 215412,
+  "resultatDetailId": 5141393,
+  "dateDebut": "2026-05-08T00:00:00.000Z",
+  "dateFin": "2026-05-10T00:00:00.000Z",
+  "competitionNom": "Hyères Regatta",
+  "grade": "5A",
+  "niveau": {
+   "code": "N",
+   "nom": "Nationale"
+  },
+  "bateau": {
+   "code": "SB20",
+   "nom": "SB20",
+   "interserie": false,
+   "pratique": {
+    "code": "H",
+    "nom": "Habitables"
+   }
+  },
+  "typeBateau": null,
+  "clubOrganisateur": {
+   "code": "83059",
+   "nom": "I.Y.C. HYERES"
+  },
+  "cdvClubOrganisateur": {
+   "code": "83000",
+   "nom": "CDV DU VAR",
+   "nomCourt": "83"
+  },
+  "ligueClubOrganisateur": {
+   "code": "112",
+   "nom": "SUD",
+   "nomCourt": "SUD"
+  },
+  "place": "11",
+  "nbClasses": 14,
+  "nbPoints": "45",
+  "exclu": false,
+  "receptionHorsDelai": false,
+  "nbCoureursHorsQuota": false,
+  "noVoile": "FRA3580"
+ },
+ {
+  "annee": 2026,
+  "noLicence": "1443697B",
+  "nom": "PUECHBERTY",
+  "prenom": "ARTHUR",
+  "genre": "M",
+  "competitionId": 139491,
+  "epreuveId": 289878,
+  "resultatId": 215061,
+  "resultatDetailId": 5133691,
+  "dateDebut": "2026-05-03T00:00:00.000Z",
+  "dateFin": "2026-05-03T00:00:00.000Z",
+  "competitionNom": "Régate Entre Bancs et Esteys",
+  "grade": "5C",
+  "niveau": {
+   "code": "CL",
+   "nom": "Club ou locale"
+  },
+  "bateau": {
+   "code": "OSIR",
+   "nom": "OSIRIS HABITABLE",
+   "interserie": true,
+   "pratique": {
+    "code": "H",
+    "nom": "Habitables"
+   }
+  },
+  "typeBateau": "OPEN 570                !",
+  "clubOrganisateur": {
+   "code": "33003",
+   "nom": "CV ARCACHON"
+  },
+  "cdvClubOrganisateur": {
+   "code": "33000",
+   "nom": "CDV GIRONDE",
+   "nomCourt": "33"
+  },
+  "ligueClubOrganisateur": {
+   "code": "892",
+   "nom": "NOUVELLE AQUITAINE",
+   "nomCourt": "NAQ"
+  },
+  "place": "3",
+  "nbClasses": 5,
+  "nbPoints": "3",
+  "exclu": false,
+  "receptionHorsDelai": false,
+  "nbCoureursHorsQuota": false,
+  "noVoile": "FRA57270"
+ },
+ {
+  "annee": 2026,
+  "noLicence": "1443697B",
+  "nom": "PUECHBERTY",
+  "prenom": "ARTHUR",
+  "genre": "M",
+  "competitionId": 139489,
+  "epreuveId": 289876,
+  "resultatId": 214815,
+  "resultatDetailId": 5127959,
+  "dateDebut": "2026-04-26T00:00:00.000Z",
+  "dateFin": "2026-04-26T00:00:00.000Z",
+  "competitionNom": "Régate Femmes à la Barre",
+  "grade": "5C",
+  "niveau": {
+   "code": "CL",
+   "nom": "Club ou locale"
+  },
+  "bateau": {
+   "code": "OSIR",
+   "nom": "OSIRIS HABITABLE",
+   "interserie": true,
+   "pratique": {
+    "code": "H",
+    "nom": "Habitables"
+   }
+  },
+  "typeBateau": "OPEN 570                !",
+  "clubOrganisateur": {
+   "code": "33003",
+   "nom": "CV ARCACHON"
+  },
+  "cdvClubOrganisateur": {
+   "code": "33000",
+   "nom": "CDV GIRONDE",
+   "nomCourt": "33"
+  },
+  "ligueClubOrganisateur": {
+   "code": "892",
+   "nom": "NOUVELLE AQUITAINE",
+   "nomCourt": "NAQ"
+  },
+  "place": "2",
+  "nbClasses": 6,
+  "nbPoints": "2",
+  "exclu": false,
+  "receptionHorsDelai": false,
+  "nbCoureursHorsQuota": false,
+  "noVoile": "FRA57270"
+ },
+ {
+  "annee": 2026,
+  "noLicence": "1443697B",
+  "nom": "PUECHBERTY",
+  "prenom": "ARTHUR",
+  "genre": "M",
+  "competitionId": 139487,
+  "epreuveId": 289874,
+  "resultatId": 213875,
+  "resultatDetailId": 5103751,
+  "dateDebut": "2026-03-29T00:00:00.000Z",
+  "dateFin": "2026-03-29T00:00:00.000Z",
+  "competitionNom": "Championnat Bananes 2",
+  "grade": "5C",
+  "niveau": {
+   "code": "CL",
+   "nom": "Club ou locale"
+  },
+  "bateau": {
+   "code": "OSIR",
+   "nom": "OSIRIS HABITABLE",
+   "interserie": true,
+   "pratique": {
+    "code": "H",
+    "nom": "Habitables"
+   }
+  },
+  "typeBateau": "OPEN 570                !",
+  "clubOrganisateur": {
+   "code": "33003",
+   "nom": "CV ARCACHON"
+  },
+  "cdvClubOrganisateur": {
+   "code": "33000",
+   "nom": "CDV GIRONDE",
+   "nomCourt": "33"
+  },
+  "ligueClubOrganisateur": {
+   "code": "892",
+   "nom": "NOUVELLE AQUITAINE",
+   "nomCourt": "NAQ"
+  },
+  "place": "1",
+  "nbClasses": 11,
+  "nbPoints": "8",
+  "exclu": false,
+  "receptionHorsDelai": false,
+  "nbCoureursHorsQuota": false,
+  "noVoile": "FRA57270"
+ },
+ {
+  "annee": 2026,
+  "noLicence": "1443697B",
+  "nom": "PUECHBERTY",
+  "prenom": "ARTHUR",
+  "genre": "M",
+  "competitionId": 144353,
+  "epreuveId": 297441,
+  "resultatId": 213500,
+  "resultatDetailId": 5094576,
+  "dateDebut": "2026-03-15T00:00:00.000Z",
+  "dateFin": "2026-03-15T00:00:00.000Z",
+  "competitionNom": "Régate de Ligue",
+  "grade": "5A",
+  "niveau": {
+   "code": "L",
+   "nom": "Régionale ou ligue"
+  },
+  "bateau": {
+   "code": "LAR",
+   "nom": "ILCA 6",
+   "interserie": false,
+   "pratique": {
+    "code": "D",
+    "nom": "Dériveurs"
+   }
+  },
+  "typeBateau": null,
+  "clubOrganisateur": {
+   "code": "17071",
+   "nom": "LES PLATES"
+  },
+  "cdvClubOrganisateur": {
+   "code": "17000",
+   "nom": "CDV CHARENTE MARIT.",
+   "nomCourt": "17"
+  },
+  "ligueClubOrganisateur": {
+   "code": "892",
+   "nom": "NOUVELLE AQUITAINE",
+   "nomCourt": "NAQ"
+  },
+  "place": "7",
+  "nbClasses": 21,
+  "nbPoints": "15",
+  "exclu": false,
+  "receptionHorsDelai": false,
+  "nbCoureursHorsQuota": false,
+  "noVoile": "FRA220610"
+ },
+ {
+  "annee": 2026,
+  "noLicence": "1443697B",
+  "nom": "PUECHBERTY",
+  "prenom": "ARTHUR",
+  "genre": "M",
+  "competitionId": 138219,
+  "epreuveId": 287863,
+  "resultatId": 213112,
+  "resultatDetailId": 5084206,
+  "dateDebut": "2026-02-21T00:00:00.000Z",
+  "dateFin": "2026-02-21T00:00:00.000Z",
+  "competitionNom": "Régate de Ligue N°1 sélective au Championnat de Fr",
+  "grade": "5A",
+  "niveau": {
+   "code": "L",
+   "nom": "Régionale ou ligue"
+  },
+  "bateau": {
+   "code": "LAR",
+   "nom": "ILCA 6",
+   "interserie": false,
+   "pratique": {
+    "code": "D",
+    "nom": "Dériveurs"
+   }
+  },
+  "typeBateau": null,
+  "clubOrganisateur": {
+   "code": "40004",
+   "nom": "CN BISCARROSSE OLYM."
+  },
+  "cdvClubOrganisateur": {
+   "code": "40000",
+   "nom": "CDV LANDES",
+   "nomCourt": "40"
+  },
+  "ligueClubOrganisateur": {
+   "code": "892",
+   "nom": "NOUVELLE AQUITAINE",
+   "nomCourt": "NAQ"
+  },
+  "place": "8",
+  "nbClasses": 17,
+  "nbPoints": "8",
+  "exclu": false,
+  "receptionHorsDelai": false,
+  "nbCoureursHorsQuota": false,
+  "noVoile": "FRA220610"
+ }
+]
