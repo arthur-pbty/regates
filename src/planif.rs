@@ -21,7 +21,18 @@ pub fn prochain_lundi_6h(maintenant: DateTime<Tz>) -> DateTime<Tz> {
     }
 }
 
-async fn une_collecte(state: &AppState, dir: &Path) {
+/// Après un échec, on réessaie une heure plus tard (sans dépasser le lundi suivant).
+pub fn prochaine_tentative(maintenant: DateTime<Tz>, echec: bool) -> DateTime<Tz> {
+    let lundi = prochain_lundi_6h(maintenant);
+    if echec {
+        lundi.min(maintenant + chrono::Duration::hours(1))
+    } else {
+        lundi
+    }
+}
+
+/// Renvoie vrai si la collecte a réussi.
+async fn une_collecte(state: &AppState, dir: &Path) -> bool {
     let ancien = cache::lire(dir);
     let resultat = async {
         let contenu = contenu::contenu()?;
@@ -37,24 +48,25 @@ async fn une_collecte(state: &AppState, dir: &Path) {
             h.derniere_reussite = quand;
             h.derniere_erreur = None;
             println!("collecte réussie");
+            true
         }
         Err(e) => {
             eprintln!("collecte échouée : {e:#}");
             h.derniere_erreur = Some(format!("{e:#}"));
+            false
         }
     }
 }
 
-/// Collecte tout de suite si le cache manque ou a plus de 7 jours, puis chaque lundi à 6 h.
+/// Collecte tout de suite si le cache manque ou a plus de 7 jours, puis chaque lundi à 6 h ;
+/// après un échec, nouvel essai une heure plus tard.
 pub async fn boucle(state: AppState, dir: PathBuf) {
     let vieux = cache::lire(&dir).and_then(|c| c.derniere_collecte).is_none_or(|d| Utc::now() - d > chrono::Duration::days(7));
-    if vieux {
-        une_collecte(&state, &dir).await;
-    }
+    let mut echec = vieux && !une_collecte(&state, &dir).await;
     loop {
         let maintenant = Utc::now().with_timezone(&Paris);
-        let attente = (prochain_lundi_6h(maintenant) - maintenant).to_std().unwrap_or(Duration::from_secs(3600));
+        let attente = (prochaine_tentative(maintenant, echec) - maintenant).to_std().unwrap_or(Duration::from_secs(3600));
         tokio::time::sleep(attente).await;
-        une_collecte(&state, &dir).await;
+        echec = !une_collecte(&state, &dir).await;
     }
 }

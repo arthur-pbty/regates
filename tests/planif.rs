@@ -1,7 +1,7 @@
 use axum::{body::Body, http::Request};
 use chrono::{Duration, TimeZone, Utc};
 use chrono_tz::Europe::Paris;
-use regates::planif::prochain_lundi_6h;
+use regates::planif::{prochain_lundi_6h, prochaine_tentative};
 use regates::{app, AppState, Health};
 use tower::ServiceExt;
 
@@ -29,4 +29,13 @@ async fn page_de_sante() {
     assert_eq!(sante(Health::default()).await, 503);
     assert_eq!(sante(Health { derniere_reussite: Some(Utc::now() - Duration::days(2)), derniere_erreur: None }).await, 200);
     assert_eq!(sante(Health { derniere_reussite: Some(Utc::now() - Duration::days(16)), derniere_erreur: Some("panne".into()) }).await, 503);
+}
+
+#[test]
+fn reessai_une_heure_apres_un_echec() {
+    let mercredi = Paris.with_ymd_and_hms(2026, 12, 9, 14, 0, 0).unwrap();
+    assert_eq!(prochaine_tentative(mercredi, true), Paris.with_ymd_and_hms(2026, 12, 9, 15, 0, 0).unwrap());
+    assert_eq!(prochaine_tentative(mercredi, false), Paris.with_ymd_and_hms(2026, 12, 14, 6, 0, 0).unwrap());
+    let lundi_matin = Paris.with_ymd_and_hms(2026, 12, 14, 5, 30, 0).unwrap();
+    assert_eq!(prochaine_tentative(lundi_matin, true), Paris.with_ymd_and_hms(2026, 12, 14, 6, 0, 0).unwrap());
 }
