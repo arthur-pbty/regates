@@ -105,3 +105,14 @@ async fn routes() {
     assert_eq!(get(state.clone(), "/regates/inconnue/").await.0, 404);
     assert_eq!(get(state.clone(), "/sitemap.xml").await.0, 200);
 }
+
+#[test]
+fn liens_versionnes_pour_le_cache() {
+    let s = site();
+    let css = regates::assets::url("css/site.css");
+    assert!(css.starts_with("/assets/css/site.css?v=") && css.len() > "/assets/css/site.css?v=".len());
+    assert!(s.accueil.contains(&css), "CSS sans empreinte");
+    assert!(s.accueil.contains("/assets/js/filtres.js?v="));
+    assert!(s.accueil.contains("/photo.jpg?v="), "photo sans empreinte");
+    assert_ne!(regates::assets::empreinte(b"a"), regates::assets::empreinte(b"b"));
+}

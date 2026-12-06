@@ -90,8 +90,8 @@ pub fn page(cache: &Cache, contenu: &Contenu, entries: &[Entry], href: &dyn Fn(&
                 }
                 ul.reseaux { @for l in &p.liens { li { a href=(l.url) rel="noopener" { (l.nom) } } } }
             }
-            @if contenu.photo.is_some() {
-                img.portrait src="/photo.jpg" alt=(p.photo_alt) width="480" height="600";
+            @if let Some(photo) = contenu.photo {
+                img.portrait src=(format!("/photo.jpg?v={}", crate::assets::empreinte(photo))) alt=(p.photo_alt) width="480" height="640";
             } @else {
                 div.portrait.initiales aria-hidden="true" { (initiales) }
             }

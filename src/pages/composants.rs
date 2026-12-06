@@ -110,9 +110,9 @@ pub fn gabarit(p: Page, contenu: Markup) -> String {
                 meta property="og:type" content="website";
                 meta name="theme-color" content="#f9f6ee" media="(prefers-color-scheme: light)";
                 meta name="theme-color" content="#151a1f" media="(prefers-color-scheme: dark)";
-                link rel="preload" href="/assets/fonts/dm-sans.woff2" as="font" type="font/woff2" crossorigin;
-                link rel="stylesheet" href="/assets/css/site.css";
-                @if p.carte { link rel="stylesheet" href="/assets/vendor/leaflet/leaflet.css"; }
+                link rel="preload" href=(crate::assets::url("fonts/dm-sans.woff2")) as="font" type="font/woff2" crossorigin;
+                link rel="stylesheet" href=(crate::assets::url("css/site.css"));
+                @if p.carte { link rel="stylesheet" href=(crate::assets::url("vendor/leaflet/leaflet.css")); }
             }
             body {
                 header.entete {
@@ -139,10 +139,10 @@ pub fn gabarit(p: Page, contenu: Markup) -> String {
                     }
                 }
                 @if p.carte {
-                    script src="/assets/vendor/leaflet/leaflet.js" {}
-                    script src="/assets/js/cartes.js" {}
+                    script src=(crate::assets::url("vendor/leaflet/leaflet.js")) {}
+                    script src=(crate::assets::url("js/cartes.js")) {}
                 }
-                script src="/assets/js/filtres.js" {}
+                script src=(crate::assets::url("js/filtres.js")) {}
             }
         }
     };

@@ -34,3 +34,21 @@ pub async fn servir(Path(path): Path<String>) -> Response {
     h.insert(header::CACHE_CONTROL, HeaderValue::from_static("public, max-age=31536000, immutable"));
     r
 }
+
+/// Empreinte courte (FNV-1a 64 bits) d'un contenu, pour changer l'URL quand il change.
+pub fn empreinte(octets: &[u8]) -> String {
+    let mut h: u64 = 0xcbf29ce484222325;
+    for b in octets {
+        h ^= *b as u64;
+        h = h.wrapping_mul(0x100000001b3);
+    }
+    format!("{:08x}", h >> 32)
+}
+
+/// URL d'un fichier statique avec son empreinte : `/assets/css/site.css?v=1a2b3c4d`.
+pub fn url(path: &str) -> String {
+    match ASSETS.get_file(path) {
+        Some(f) => format!("/assets/{path}?v={}", empreinte(f.contents())),
+        None => format!("/assets/{path}"),
+    }
+}

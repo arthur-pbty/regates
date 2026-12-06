@@ -44,7 +44,7 @@ h3{font-size:1.2rem;margin-top:1.5em}
 .qui h1{font-size:clamp(3rem,9vw,6.4rem);text-transform:uppercase;margin:.15em 0 .2em}
 .qui .point{color:var(--accent)}
 .phrase{font-size:clamp(1.2rem,2.4vw,1.6rem);max-width:30ch;margin:0 0 24px}
-.portrait{width:100%;aspect-ratio:4/5;object-fit:cover;border:1px solid var(--line);background:var(--mist);position:relative}
+.portrait{width:100%;aspect-ratio:3/4;object-fit:cover;border:1px solid var(--line);background:var(--mist);position:relative}
 .portrait.initiales{display:flex;align-items:center;justify-content:center;font-family:var(--display);font-size:6rem;color:var(--blue);background:var(--mist);border-top:8px solid var(--accent)}
 .reseaux{list-style:none;padding:0;margin:24px 0 0;display:flex;gap:10px;flex-wrap:wrap}
 .reseaux a{display:inline-block;padding:6px 12px;border:1px solid var(--line);text-decoration:none;font-family:var(--mono);font-size:.78rem}
@@ -59,6 +59,8 @@ h3{font-size:1.2rem;margin-top:1.5em}
 /* Chiffres */
 .chiffres{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:1px;background:var(--line);border:1px solid var(--line)}
 .chiffre{background:var(--panel);padding:22px 18px;display:flex;flex-direction:column;gap:6px;border-top:5px solid var(--accent)}
+#chiffres .chiffres{grid-template-columns:repeat(3,1fr)}
+@media (max-width:560px){#chiffres .chiffres{grid-template-columns:repeat(2,1fr)}}
 .chiffre:nth-child(3n+2){border-top-color:var(--coral)}
 .chiffre:nth-child(3n){border-top-color:var(--yellow)}
 .chiffre b{font-family:var(--display);font-size:clamp(2.4rem,5vw,3.6rem);line-height:1}
