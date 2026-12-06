@@ -11,6 +11,7 @@ pub mod ffv;
 pub mod model;
 pub mod niveau;
 pub mod pages;
+pub mod planif;
 pub mod site;
 pub mod stats;
 
@@ -30,8 +31,22 @@ pub const CSP: &str = "default-src 'self'; img-src 'self' https://tile.openstree
 pub use site::Site;
 
 /// État de la dernière collecte.
-#[derive(Default)]
-pub struct Health;
+#[derive(Default, Clone, Debug)]
+pub struct Health {
+    pub derniere_reussite: Option<chrono::DateTime<chrono::Utc>>,
+    pub derniere_erreur: Option<String>,
+}
+
+async fn healthz(State(s): State<AppState>) -> Response {
+    let h = s.health.read().await;
+    let mut r = match h.derniere_reussite {
+        Some(d) if chrono::Utc::now() - d < chrono::Duration::days(15) => (StatusCode::OK, format!("ok {}\n", d.to_rfc3339())).into_response(),
+        Some(d) => (StatusCode::SERVICE_UNAVAILABLE, format!("dernière collecte réussie trop ancienne : {} ({})\n", d.to_rfc3339(), h.derniere_erreur.as_deref().unwrap_or("pas d'erreur connue"))).into_response(),
+        None => (StatusCode::SERVICE_UNAVAILABLE, format!("aucune collecte réussie ({})\n", h.derniere_erreur.as_deref().unwrap_or("en cours"))).into_response(),
+    };
+    r.headers_mut().insert(header::CACHE_CONTROL, HeaderValue::from_static("no-store"));
+    r
+}
 
 #[derive(Clone, Default)]
 pub struct AppState {
@@ -95,6 +110,7 @@ pub fn app(state: AppState) -> Router {
         .route("/regates/{slug}/", get(regate))
         .route("/regates/{slug}", get(sans_barre))
         .route("/sitemap.xml", get(sitemap))
+        .route("/healthz", get(healthz))
         .route("/photo.jpg", get(photo))
         .route("/assets/{*path}", get(assets::servir))
         .fallback(introuvable)
