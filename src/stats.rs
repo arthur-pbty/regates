@@ -97,10 +97,11 @@ pub fn meilleurs(entries: &[Entry], n: usize) -> Vec<&Entry> {
     v.sort_by(|a, b| {
         let (pa, na) = place_valide(a).unwrap();
         let (pb, nb) = place_valide(b).unwrap();
-        rang_grade(&a.grade)
-            .cmp(&rang_grade(&b.grade))
+        categorie(a)
+            .cmp(&categorie(b))
             .then((pa as f64 / na as f64).total_cmp(&(pb as f64 / nb as f64)))
             .then(nb.cmp(&na))
+            .then(rang_grade(&a.grade).cmp(&rang_grade(&b.grade)))
     });
     v.truncate(n);
     v
@@ -153,4 +154,73 @@ pub fn participations_precedentes<'a>(e: &Entry, all: &'a [Entry], alias: &Alias
         .collect();
     v.sort_by(|a, b| b.annee.cmp(&a.annee).then(b.debut.cmp(&a.debut)));
     v
+}
+
+/// Nom d'affichage d'un bateau FFV : traduit les catégories génériques, adoucit les capitales.
+pub fn nom_bateau(nom: &str) -> String {
+    let n = nom.trim();
+    let table: &[(&str, &str)] = &[
+        ("open skiff mylar", "Open Skiff"),
+        ("osiris habitable", "Osiris Habitable"),
+        ("intersérie dériveur temps compense", "Dériveurs en temps compensé"),
+        ("intersérie catamaran temps compense", "Catamarans en temps compensé"),
+        ("intersérie dériveur flying boat", "Dériveurs à foils"),
+        ("flotte collective dériveur solitaire", "Dériveurs solitaires du club"),
+        ("course par equipe dériveur double", "Course par équipes en dériveur double"),
+    ];
+    let bas = n.to_lowercase();
+    table.iter().find(|(k, _)| *k == bas).map(|(_, v)| v.to_string()).unwrap_or_else(|| n.to_string())
+}
+
+/// Vrai pour une série précise (ILCA 6, J70…), faux pour une catégorie générique de la FFV.
+pub fn est_classe(nom: &str) -> bool {
+    let b = nom.to_lowercase();
+    !(b.starts_with("intersérie") || b.starts_with("flotte collective") || b.starts_with("course par equipe"))
+}
+
+/// Séries réellement courues : celles des résultats et celles des classements FFV par bateau.
+pub fn classes_pratiquees(entries: &[Entry], classements: &[crate::model::ClassementAnnee]) -> Vec<String> {
+    let mut v: Vec<String> = Vec::new();
+    let noms = entries.iter().map(|e| e.bateau.as_str()).chain(classements.iter().flat_map(|c| c.par_bateau.iter().map(|(b, _, _)| b.as_str())));
+    for b in noms {
+        if b.trim().is_empty() || !est_classe(b) {
+            continue;
+        }
+        let n = nom_bateau(b);
+        if !v.iter().any(|x| x.to_lowercase() == n.to_lowercase()) {
+            v.push(n);
+        }
+    }
+    v.sort_by_key(|a| a.to_lowercase());
+    v
+}
+
+/// Remet en casse normale un nom de lieu écrit en capitales, et recolle les « d » / « l » élidés.
+pub fn casse(s: &str) -> String {
+    let capitales = !s.chars().any(|c| c.is_lowercase());
+    let petits = ["de", "du", "des", "la", "le", "les", "sur", "en", "et", "aux", "à"];
+    let mut sortie = String::new();
+    let mut colle = false;
+    for (i, mot) in s.split_whitespace().enumerate() {
+        let brut = mot.trim_end_matches('\'');
+        let bas = brut.to_lowercase();
+        let elision = bas == "d" || bas == "l";
+        let rendu = if !capitales {
+            if elision { bas.clone() } else { brut.to_string() }
+        } else if i > 0 && (petits.contains(&bas.as_str()) || elision) {
+            bas.clone()
+        } else {
+            let mut c = bas.chars();
+            c.next().map(|p| p.to_uppercase().collect::<String>() + c.as_str()).unwrap_or_default()
+        };
+        if i > 0 && !colle {
+            sortie.push(' ');
+        }
+        sortie.push_str(&rendu);
+        colle = elision;
+        if colle {
+            sortie.push('\'');
+        }
+    }
+    sortie
 }

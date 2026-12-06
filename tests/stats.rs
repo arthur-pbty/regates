@@ -120,3 +120,38 @@ fn participations_d_une_meme_regate() {
     let alias = Alias(vec![vec!["Régate de Ligue N°1".into(), "Coupe Région".into()]]);
     assert_eq!(participations_precedentes(&e26, &all, &alias).len(), 2);
 }
+
+#[test]
+fn meilleurs_par_categorie_puis_place() {
+    let monde_moyen = entree("M1", 2026, d(2026, 1, 1), d(2026, 1, 1), Some(48), 66, "2", Some("IN"), 1);
+    let monde_bon = entree("M2", 2023, d(2023, 1, 1), d(2023, 1, 1), Some(9), 64, "3", Some("IN"), 2);
+    let france = entree("F", 2025, d(2025, 1, 1), d(2025, 1, 1), Some(1), 20, "2", Some("FJ"), 3);
+    let v = vec![france, monde_moyen, monde_bon];
+    let m: Vec<u64> = meilleurs(&v, 5).iter().map(|e| e.competition_id.unwrap()).collect();
+    assert_eq!(m, vec![2, 1, 3]);
+}
+
+#[test]
+fn vraies_classes_seulement() {
+    let mut a = simple(Some(1), 5, "5C", 1);
+    a.bateau = "Intersérie Dériveur TEMPS COMPENSE".into();
+    let mut b = simple(Some(1), 5, "5C", 2);
+    b.bateau = "OPEN SKIFF MYLAR".into();
+    let mut c = simple(Some(1), 5, "5C", 3);
+    c.bateau = "Flotte Collective Dériveur Solitaire".into();
+    let cl = vec![ClassementAnnee { annee: 2025, national: None, par_bateau: vec![("29er".into(), 1, 2), ("Intersérie Catamaran TEMPS COMPENSE".into(), 1, 2), ("Open Skiff Mylar".into(), 3, 4)] }];
+    assert_eq!(classes_pratiquees(&[a, b, c], &cl), vec!["29er".to_string(), "Open Skiff".to_string()]);
+}
+
+#[test]
+fn noms_lisibles() {
+    assert_eq!(nom_bateau("OPEN SKIFF MYLAR"), "Open Skiff");
+    assert_eq!(nom_bateau("OSIRIS HABITABLE"), "Osiris Habitable");
+    assert_eq!(nom_bateau("Intersérie Dériveur TEMPS COMPENSE"), "Dériveurs en temps compensé");
+    assert_eq!(nom_bateau("ILCA 6"), "ILCA 6");
+    assert_eq!(nom_bateau("Open 5.70"), "Open 5.70");
+    assert_eq!(casse("ETANG DE BERRE"), "Etang de Berre");
+    assert_eq!(casse("LAC D' HOURTIN"), "Lac d'Hourtin");
+    assert_eq!(casse("Bassin d Arcachon"), "Bassin d'Arcachon");
+    assert_eq!(casse("Rade de Brest"), "Rade de Brest");
+}
