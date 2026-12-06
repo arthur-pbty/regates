@@ -1,0 +1,25 @@
+# Faits affichés dans « Qui je suis ». Pas de phrase d'intention : uniquement ce qui est vrai aujourd'hui.
+nom = "Arthur Puechberty"
+club = "CV Cazaux Lac"
+ligue = "Nouvelle-Aquitaine"
+photo_alt = "Arthur Puechberty"
+
+[[liens]]
+nom = "Instagram"
+url = "https://www.instagram.com/arthur.pbty/"
+
+[[liens]]
+nom = "YouTube"
+url = "https://www.youtube.com/@arthur-pbty"
+
+[[liens]]
+nom = "Twitch"
+url = "https://www.twitch.tv/arthur_pbty"
+
+[[liens]]
+nom = "GitHub"
+url = "https://github.com/arthur-pbty"
+
+[[liens]]
+nom = "Me contacter"
+url = "https://contact.arthurp.fr"

@@ -1,6 +1,7 @@
 //! regates.arthurp.fr : toutes les régates d'Arthur Puechberty.
 
 pub mod assets;
+pub mod contenu;
 pub mod ffv;
 pub mod model;
 pub mod niveau;
