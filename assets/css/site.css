@@ -1,0 +1,14 @@
+/* regates.arthurp.fr — style du portfolio (papier, encre, bleu), angles droits */
+@font-face{font-family:"DM Sans";src:url(/assets/fonts/dm-sans.woff2) format("woff2");font-weight:100 1000;font-display:swap}
+@font-face{font-family:"DM Mono";src:url(/assets/fonts/dm-mono-400.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"DM Mono";src:url(/assets/fonts/dm-mono-500.woff2) format("woff2");font-weight:500;font-display:swap}
+@font-face{font-family:"Space Grotesk";src:url(/assets/fonts/space-grotesk.woff2) format("woff2");font-weight:300 700;font-display:swap}
+:root{
+  --paper:#f9f6ee;--ink:#1e252b;--blue:#2447d8;--coral:#f28f70;--mint:#dcebe2;--yellow:#e7ec7b;--mist:#dfe7f7;
+  --bg:var(--paper);--panel:#fff;--text:var(--ink);--muted:#5b646c;--line:#1e252b;--accent:var(--blue);
+  --sans:"DM Sans",system-ui,sans-serif;--mono:"DM Mono",ui-monospace,monospace;--display:"Space Grotesk","DM Sans",sans-serif;
+}
+@media (prefers-color-scheme:dark){:root{--bg:#151a1f;--panel:#1e252b;--text:#f9f6ee;--muted:#a9b1b8;--line:#f9f6ee;--accent:#8ea4ff}}
+*{box-sizing:border-box}
+html{background:var(--bg);color:var(--text)}
+body{margin:0;font-family:var(--sans);line-height:1.5;border-top:5px solid var(--accent)}
