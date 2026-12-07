@@ -148,3 +148,11 @@ fn mes_sites_et_theme_clair() {
     let css = std::fs::read_to_string(format!("{}/assets/css/site.css", env!("CARGO_MANIFEST_DIR"))).unwrap();
     assert!(!css.contains("prefers-color-scheme"), "thème sombre encore présent");
 }
+
+#[test]
+fn pas_de_debordement_sur_telephone() {
+    let css = std::fs::read_to_string(format!("{}/assets/css/site.css", env!("CARGO_MANIFEST_DIR"))).unwrap();
+    // La grille des feuilles doit pouvoir rétrécir sous la largeur de son contenu (menu des filtres, tableau).
+    assert!(css.contains(".page-stack{grid-template-columns:minmax(0,1fr)}"), "grille des feuilles non rétrécissable");
+    assert!(css.contains(".par-annee{min-width:0"), "tableau par année trop large sur téléphone");
+}

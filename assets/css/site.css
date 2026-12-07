@@ -32,6 +32,9 @@ h3{font-size:1.2rem;margin-top:1.5em}
 
 /* Feuilles */
 .page-stack{padding:28px max(22px,calc((100vw - 1420px)/2)) 40px;display:grid;gap:28px}
+.page-stack{grid-template-columns:minmax(0,1fr)}
+.page-stack>*{min-width:0}
+.filtres label,.filtres select{min-width:0;max-width:100%}
 .sheet{position:relative;width:100%;max-width:1340px;margin:auto;background:var(--paper);box-shadow:0 9px 18px #1b263012,0 28px 55px #1b26300d;padding:45px 55px 95px;isolation:isolate}
 .fond-papier{background:var(--paper)}.fond-menthe{background:#e6efe7}.fond-brume{background:#dfe7f6}.fond-jaune{background:#f1f2cf}
 .section-top{display:flex;justify-content:space-between;align-items:center;padding-bottom:13px;border-bottom:1px solid currentColor}
@@ -210,3 +213,9 @@ h3{font-size:1.2rem;margin-top:1.5em}
 @media (max-width:760px){.mes-sites{width:calc(100% - 20px);padding:34px 22px 28px;margin-top:24px}.mes-sites-tete{grid-template-columns:1fr}.vers-mes-sites{padding:6px 8px;font-size:10px}}
 @media (max-width:600px){.vms-tous{display:none}}
 @media print{.mes-sites,.vers-mes-sites{display:none!important}}
+
+@media (max-width:480px){
+  .title-row h2{font-size:clamp(38px,12.5vw,54px)}
+  .par-annee{min-width:0;width:100%}
+  .par-annee th,.par-annee td{padding:6px 8px}
+}
