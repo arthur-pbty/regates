@@ -116,3 +116,35 @@ fn liens_versionnes_pour_le_cache() {
     assert!(s.accueil.contains("/photo.jpg?v="), "photo sans empreinte");
     assert_ne!(regates::assets::empreinte(b"a"), regates::assets::empreinte(b"b"));
 }
+
+/// URL du bloc « Mes sites » dans l'ordre, le site courant remplacé par « COURANT ».
+fn mes_sites(html: &str) -> Vec<String> {
+    let debut = html.find(r#"id="mes-sites""#).expect("bloc « Mes sites » absent");
+    let fin = debut + html[debut..].find("</section>").unwrap();
+    let bloc = &html[debut..fin];
+    let mut vus = Vec::new();
+    let mut i = 0;
+    while let Some(p) = bloc[i..].find(|c| c == 'h' || c == 'a') {
+        let r = &bloc[i + p..];
+        if let Some(u) = r.strip_prefix(r#"href=""#) {
+            vus.push(u[..u.find('"').unwrap()].trim_end_matches('/').to_string());
+        } else if r.starts_with(r#"aria-current="page""#) {
+            vus.push("COURANT".into());
+        }
+        i += p + 1;
+    }
+    vus
+}
+
+#[test]
+fn mes_sites_et_theme_clair() {
+    let attendu = ["https://arthurp.fr", "https://portfolio.arthurp.fr", "COURANT", "https://homelab.arthurp.fr", "https://links.arthurp.fr", "https://contact.arthurp.fr", "https://clock.arthurp.fr"];
+    let s = site();
+    assert_eq!(mes_sites(&s.accueil), attendu);
+    assert!(s.accueil.contains(r##"href="#mes-sites""##), "bouton « Tous mes sites » absent");
+    assert!(s.accueil.contains(r#"class="brand""#) && s.accueil.contains("Puechberty."), "logo du portfolio absent");
+    let (_, page) = s.regates.iter().next().expect("au moins une régate");
+    assert_eq!(mes_sites(page), attendu);
+    let css = std::fs::read_to_string(format!("{}/assets/css/site.css", env!("CARGO_MANIFEST_DIR"))).unwrap();
+    assert!(!css.contains("prefers-color-scheme"), "thème sombre encore présent");
+}

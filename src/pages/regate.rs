@@ -51,7 +51,8 @@ pub fn page(e: &Entry, chemin: &str, precedentes: &[(&Entry, String)]) -> String
     let titre = format!("{} {} — Arthur Puechberty", e.nom, e.annee);
     let description = format!("{} : {}, {}. {}.", e.nom, place(e), dates(e.debut, e.fin), cat.libelle());
     let contenu = html! {
-        article.regate {
+        article.regate.sheet.fond-papier {
+            div.section-top { a.kicker.retour href="/#regates" { "← Toutes les régates" } span.index-mark { "A/P — " (e.annee) } }
             header.regate-tete {
                 p.surtitre { span.niveau.(cat.cle()) { (cat.libelle()) } " · " (dates(e.debut, e.fin)) }
                 h1 { (e.nom) }
@@ -126,6 +127,7 @@ pub fn page(e: &Entry, chemin: &str, precedentes: &[(&Entry, String)]) -> String
             @if let Some(l) = &e.lieu {
                 (json_script("lieux", &json!([{ "lat": l.lat, "lon": l.lon, "titre": e.nom }])))
             }
+            div.page-meta { span { "Régates / " (e.nom) } span { (e.annee) } }
         }
     };
     gabarit(Page { titre: &titre, description: &description, chemin, carte: e.lieu.is_some() }, contenu)

@@ -95,6 +95,17 @@ pub struct Page<'a> {
     pub carte: bool,
 }
 
+/// Une feuille façon portfolio : marque « A/P — 0N » en haut, ligne de pied en bas.
+pub fn feuille(id: &str, fond: &str, kicker: &str, numero: usize, total: usize, pied: &str, contenu: Markup) -> Markup {
+    html! {
+        section.sheet.(fond) id=(id) {
+            div.section-top { span.kicker { (kicker) } span.index-mark { "A/P — " (format!("{numero:02}")) } }
+            (contenu)
+            div.page-meta { span { "Régates / " (pied) } span { (format!("{numero:02} — {total:02}")) } }
+        }
+    }
+}
+
 pub fn gabarit(p: Page, contenu: Markup) -> String {
     let doc = html! {
         (DOCTYPE)
@@ -108,35 +119,28 @@ pub fn gabarit(p: Page, contenu: Markup) -> String {
                 meta property="og:title" content=(p.titre);
                 meta property="og:description" content=(p.description);
                 meta property="og:type" content="website";
-                meta name="theme-color" content="#f9f6ee" media="(prefers-color-scheme: light)";
-                meta name="theme-color" content="#151a1f" media="(prefers-color-scheme: dark)";
+                meta name="theme-color" content="#f8f7f2";
                 link rel="preload" href=(crate::assets::url("fonts/dm-sans.woff2")) as="font" type="font/woff2" crossorigin;
                 link rel="stylesheet" href=(crate::assets::url("css/site.css"));
                 @if p.carte { link rel="stylesheet" href=(crate::assets::url("vendor/leaflet/leaflet.css")); }
             }
             body {
-                header.entete {
-                    a.marque href="/" { "Arthur Puechberty" span { " / Régates" } }
-                    nav aria-label="Navigation" {
-                        a href="/#qui" { "Qui je suis" }
+                header.topbar {
+                    a.brand href="https://portfolio.arthurp.fr" { "Arthur " b { "Puechberty." } }
+                    a.brand-outil href="/" { "/ Régates" }
+                    nav aria-label="Navigation principale" {
                         a href="/#chiffres" { "Chiffres" }
                         a href="/#palmares" { "Palmarès" }
                         a href="/#regates" { "Toutes les régates" }
                         a href="/#partenaires" { "Partenaires" }
                     }
+                    (crate::pages::mes_sites::bouton())
                 }
-                main { (contenu) }
-                footer.pied {
-                    div {
-                        b { "Arthur Puechberty" }
-                        span { "Résultats officiels collectés chaque semaine depuis la FFVoile. Météo : Open-Meteo. Cartes : © OpenStreetMap." }
-                    }
-                    nav aria-label="Mes autres sites" {
-                        a href="https://arthurp.fr" { "arthurp.fr" }
-                        a href="https://portfolio.arthurp.fr" { "Portfolio" }
-                        a href="https://links.arthurp.fr" { "Liens" }
-                        a href="https://contact.arthurp.fr" { "Contact" }
-                    }
+                main.page-stack #contenu { (contenu) }
+                (crate::pages::mes_sites::mes_sites(SITE))
+                footer.website-footer {
+                    span { "© 2026 Arthur Puechberty" }
+                    span { "Résultats officiels collectés chaque semaine depuis la FFVoile · météo Open-Meteo · cartes © OpenStreetMap" }
                 }
                 @if p.carte {
                     script src=(crate::assets::url("vendor/leaflet/leaflet.js")) {}

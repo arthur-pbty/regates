@@ -77,28 +77,50 @@ pub fn page(cache: &Cache, contenu: &Contenu, entries: &[Entry], href: &dyn Fn(&
     );
     let description = format!("Arthur Puechberty, régatier : {phrase} Tous les résultats officiels, avec le lieu et la météo de chaque régate.");
 
-    let contenu_page = html! {
-        section #qui .qui {
-            div.qui-texte {
-                p.surtitre { "Régatier · " (p.club) " · " (p.ligue) }
-                h1 { (p.nom) span.point { "." } }
-                p.phrase { (phrase) }
-                dl.faits {
-                    div { dt { "Bateaux" } dd { (classes.join(" · ")) } }
-                    @if !roles.is_empty() { div { dt { "Rôles à bord" } dd { (roles.join(" · ")) } } }
-                    div { dt { "Club" } dd { (p.club) } }
-                }
-                ul.reseaux { @for l in &p.liens { li { a href=(l.url) rel="noopener" { (l.nom) } } } }
-            }
-            @if let Some(photo) = contenu.photo {
-                img.portrait src=(format!("/photo.jpg?v={}", crate::assets::empreinte(photo))) alt=(p.photo_alt) width="480" height="640";
-            } @else {
-                div.portrait.initiales aria-hidden="true" { (initiales) }
-            }
-        }
+    let svg_progression = progression(&cache.classements);
+    let total = 5 + usize::from(svg_progression.is_some()) + usize::from(!lieux.is_empty());
+    let mut n = 1;
+    let mut suivant = || { n += 1; n };
+    let premiere = c.premiere_annee.map(|a| a.to_string()).unwrap_or_default();
 
-        section #chiffres .bloc {
-            h2 { "En chiffres" }
+    let couverture = html! {
+        section.sheet.cover #qui aria-labelledby="titre-couverture" {
+            div.cover-left {
+                div.cover-issue { span { "Régates" } span.slash {} span { "Régatier · " (p.club) } }
+                div.cover-title {
+                    h1 #titre-couverture { span { "Toutes mes" } span { "régates." } }
+                    span.turn { "depuis " (premiere) ", au fil de l'eau." }
+                }
+                div.cover-desc {
+                    span.star aria-hidden="true" { "✳" }
+                    div {
+                        p { b { (phrase) } " Les résultats officiels de la FFVoile, avec le lieu et la météo de chaque course." }
+                        dl.faits {
+                            div { dt { "Bateaux" } dd { (classes.join(" · ")) } }
+                            @if !roles.is_empty() { div { dt { "Rôles à bord" } dd { (roles.join(" · ")) } } }
+                            div { dt { "Club" } dd { (p.club) " · " (p.ligue) } }
+                        }
+                        ul.reseaux { @for l in &p.liens { li { a href=(l.url) rel="noopener" { (l.nom) } } } }
+                    }
+                }
+            }
+            div.cover-right {
+                @if let Some(photo) = contenu.photo {
+                    img.portrait src=(format!("/photo.jpg?v={}", crate::assets::empreinte(photo))) alt=(p.photo_alt) width="480" height="640";
+                } @else {
+                    div.portrait.initiales aria-hidden="true" { (initiales) }
+                }
+                span.pastille aria-hidden="true" { "Voile" br; "+" br; (premiere) }
+            }
+            div.page-meta { span { (p.nom) " / toutes mes régates" } span { (format!("01 — {total:02}")) } }
+        }
+    };
+
+    let contenu_page = html! {
+        (couverture)
+
+        (feuille("chiffres", "fond-menthe", "Le bilan", suivant(), total, "en chiffres", html! {
+            div.title-row { h2.heading { "En chiffres" span.point { "." } } p { "Tout ce que disent " span.serif { "les résultats officiels." } } }
             div.chiffres {
                 (chiffre(c.regates.to_string(), "régates", None))
                 (chiffre(c.victoires.to_string(), "victoires", repartition(&c.victoires_par_categorie)))
@@ -108,11 +130,10 @@ pub fn page(cache: &Cache, contenu: &Contenu, entries: &[Entry], href: &dyn Fn(&
                 (chiffre(milliers(c.concurrents as u64), "bateaux affrontés", Some("total des adversaires sur toutes les régates".into())))
             }
             p.lire { "Comment lire : « 1er sur 15 bateaux » veut dire que 14 équipages sont arrivés derrière. Le niveau va du club à l'international ; un championnat de France réunit les meilleurs du pays sur un bateau." }
-        }
+        }))
 
-        section #palmares .bloc {
-            h2 { "Meilleurs résultats" }
-            p.discret { "Choisis automatiquement : le niveau de la compétition d'abord, puis la place." }
+        (feuille("palmares", "fond-papier", "Les grands moments", suivant(), total, "meilleurs résultats", html! {
+            div.title-row { h2.heading { "Palmarès" span.point { "." } } p { "Choisis automatiquement : " span.serif { "le niveau d'abord, puis la place." } } }
             div.palmares {
                 @for e in meilleurs(entries, 6) {
                     a.carte-resultat.(categorie(e).cle()) href=(href(e)) {
@@ -124,12 +145,11 @@ pub fn page(cache: &Cache, contenu: &Contenu, entries: &[Entry], href: &dyn Fn(&
                     }
                 }
             }
-        }
+        }))
 
-        @if let Some(svg) = progression(&cache.classements) {
-            section #progression .bloc {
-                h2 { "Progression au classement national" }
-                p.discret { "Classement individuel FFV de chaque année, tous bateaux confondus (le 1er est en haut)." }
+        @if let Some(svg) = &svg_progression {
+            (feuille("progression", "fond-brume", "Année après année", suivant(), total, "classement national", html! {
+                div.title-row { h2.heading { "Progression" span.point { "." } } p { "Classement individuel FFV de chaque année, " span.serif { "tous bateaux confondus." } } }
                 (svg)
                 @if !meilleures_places.is_empty() {
                     h3 { "Meilleur classement par bateau" }
@@ -139,20 +159,19 @@ pub fn page(cache: &Cache, contenu: &Contenu, entries: &[Entry], href: &dyn Fn(&
                         }
                     }
                 }
-            }
+            }))
         }
 
         @if !lieux.is_empty() {
-            section #carte-tout .bloc {
-                h2 { "Tous les plans d'eau" }
-                p.discret { (plans_deau.len()) " lieux · " (milliers(c.km_aller_retour.round() as u64)) " km parcourus pour courir (aller-retour depuis Cazaux, à vol d'oiseau)." }
+            (feuille("carte-tout", "fond-papier", "Les plans d'eau", suivant(), total, "carte", html! {
+                div.title-row { h2.heading { "Plans d'eau" span.point { "." } } p { (plans_deau.len()) " lieux · " (milliers(c.km_aller_retour.round() as u64)) " km parcourus pour courir " span.serif { "(aller-retour depuis Cazaux, à vol d'oiseau)." } } }
                 div #carte .carte.grande {}
                 (json_script("lieux", &json!(lieux)))
-            }
+            }))
         }
 
-        section #regates .bloc {
-            h2 { "Toutes les régates" }
+        (feuille("regates", "fond-papier", "L'historique", suivant(), total, "toutes les régates", html! {
+            div.title-row { h2.heading { "Toutes les régates" span.point { "." } } p { "Filtrez par année, bateau " span.serif { "ou niveau de compétition." } } }
             form.filtres aria-label="Filtrer les régates" hidden {
                 label { "Année " select name="annee" { option value="" { "Toutes" } @for a in &annees { option value=(a) { (a) } } } }
                 label { "Bateau " select name="bateau" { option value="" { "Tous" } @for b in &bateaux_tries { option value=(b) { (nom_bateau(b)) } } } }
@@ -165,11 +184,10 @@ pub fn page(cache: &Cache, contenu: &Contenu, entries: &[Entry], href: &dyn Fn(&
                     div.liste { @for e in entries.iter().filter(|e| e.annee == *a) { (ligne(e, &href(e))) } }
                 }
             }
-        }
+        }))
 
-        section #partenaires .bloc.partenaires {
-            h2 { "Pour les partenaires" }
-            p { "Mon engagement en chiffres, mesuré sur les résultats officiels ci-dessus." }
+        (feuille("partenaires", "fond-jaune partenaires", "Pour les partenaires", suivant(), total, "partenaires", html! {
+            div.title-row { h2.heading { "Partenaires" span.point { "." } } p { "Mon engagement en chiffres, " span.serif { "mesuré sur les résultats officiels." } } }
             div.chiffres {
                 (chiffre(format!("{:.0}", c.regates as f64 / annees.len().max(1) as f64), "régates par an en moyenne", None))
                 (chiffre(regions.len().to_string(), "régions où j'ai couru", Some(regions.iter().map(|r| titre(r)).collect::<Vec<_>>().join(", "))))
@@ -182,9 +200,9 @@ pub fn page(cache: &Cache, contenu: &Contenu, entries: &[Entry], href: &dyn Fn(&
             }
             p.actions {
                 a.bouton href="https://contact.arthurp.fr" { "Me contacter" }
-                a.bouton.secondaire href="https://portfolio.arthurp.fr/#partenariats" { "Partenariats sur le portfolio" }
+                a.bouton.secondaire href="https://portfolio.arthurp.fr/#partenariat" { "Partenariats sur le portfolio" }
             }
-        }
+        }))
     };
     gabarit(Page { titre: "Arthur Puechberty — toutes mes régates", description: &description, chemin: "/", carte: !lieux.is_empty() }, contenu_page)
 }

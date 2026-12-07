@@ -71,7 +71,7 @@ pub fn construire(cache: &Cache, contenu: &Contenu) -> Site {
 fn simple(titre: &str, texte: &str) -> String {
     composants::gabarit(
         composants::Page { titre, description: texte, chemin: "/", carte: false },
-        html! { section.bloc.message { h1 { (titre) } p { (texte) } p { a href="/" { "Retour à l'accueil" } } } },
+        html! { section.sheet.fond-papier.message { h1 { (titre) } p { (texte) } p { a href="/" { "Retour à l'accueil" } } } },
     )
 }
 
