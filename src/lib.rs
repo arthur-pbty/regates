@@ -4,6 +4,7 @@ pub mod assets;
 pub mod cache;
 pub mod collecte;
 pub mod http;
+pub mod indexnow;
 pub mod lieu;
 pub mod meteo;
 pub mod contenu;
@@ -100,6 +101,10 @@ async fn photo(State(s): State<AppState>) -> Response {
     }
 }
 
+async fn favicon() -> Response {
+    assets::servir(Path("favicon.ico".to_string())).await
+}
+
 async fn introuvable() -> Response {
     html(StatusCode::NOT_FOUND, site::page_404())
 }
@@ -112,6 +117,7 @@ pub fn app(state: AppState) -> Router {
         .route("/sitemap.xml", get(sitemap))
         .route("/healthz", get(healthz))
         .route("/photo.jpg", get(photo))
+        .route("/favicon.ico", get(favicon))
         .route("/assets/{*path}", get(assets::servir))
         .fallback(introuvable)
         .with_state(state)

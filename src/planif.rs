@@ -44,7 +44,9 @@ async fn une_collecte(state: &AppState, dir: &Path) -> bool {
     let mut h = state.health.write().await;
     match resultat {
         Ok((s, quand)) => {
+            let modifiees = s.pages_modifiees(state.site.read().await.as_ref());
             *state.site.write().await = Some(s);
+            tokio::spawn(crate::indexnow::envoyer(modifiees));
             h.derniere_reussite = quand;
             h.derniere_erreur = None;
             println!("collecte réussie");

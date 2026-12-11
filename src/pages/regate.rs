@@ -130,5 +130,25 @@ pub fn page(e: &Entry, chemin: &str, precedentes: &[(&Entry, String)]) -> String
             div.page-meta { span { "Régates / " (e.nom) } span { (e.annee) } }
         }
     };
-    gabarit(Page { titre: &titre, description: &description, chemin, carte: e.lieu.is_some() }, contenu)
+    let mut evenement = serde_json::json!({
+        "@context": "https://schema.org",
+        "@type": "SportsEvent",
+        "name": e.nom,
+        "url": format!("{}{chemin}", super::composants::SITE),
+        "description": description,
+        "sport": "Voile",
+        "startDate": e.debut.to_string(),
+        "endDate": e.fin.to_string(),
+        "eventStatus": "https://schema.org/EventScheduled",
+        "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
+        "inLanguage": "fr-FR",
+        "competitor": super::composants::auteur(),
+    });
+    if let Some(l) = &e.lieu {
+        evenement["location"] = serde_json::json!({ "@type": "Place", "name": l.libelle, "geo": { "@type": "GeoCoordinates", "latitude": l.lat, "longitude": l.lon } });
+    }
+    if let Some(nom) = &e.club_nom {
+        evenement["organizer"] = serde_json::json!({ "@type": "SportsOrganization", "name": nom });
+    }
+    gabarit(Page { titre: &titre, description: &description, chemin, carte: e.lieu.is_some(), indexable: true, jsonld: Some(evenement) }, contenu)
 }

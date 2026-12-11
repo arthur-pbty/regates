@@ -93,6 +93,10 @@ pub struct Page<'a> {
     pub description: &'a str,
     pub chemin: &'a str,
     pub carte: bool,
+    /// Fausse : page d'erreur ou d'attente, sans adresse canonique et hors index.
+    pub indexable: bool,
+    /// Données structurées schema.org de la page (JSON-LD).
+    pub jsonld: Option<serde_json::Value>,
 }
 
 /// Une feuille façon portfolio : marque « A/P — 0N » en haut, ligne de pied en bas.
@@ -115,10 +119,24 @@ pub fn gabarit(p: Page, contenu: Markup) -> String {
                 meta name="viewport" content="width=device-width, initial-scale=1";
                 title { (p.titre) }
                 meta name="description" content=(p.description);
-                link rel="canonical" href={ (SITE) (p.chemin) };
+                @if p.indexable {
+                    link rel="canonical" href={ (SITE) (p.chemin) };
+                    meta property="og:url" content={ (SITE) (p.chemin) };
+                } @else {
+                    meta name="robots" content="noindex";
+                }
+                link rel="icon" href="/favicon.ico" sizes="any";
                 meta property="og:title" content=(p.titre);
                 meta property="og:description" content=(p.description);
                 meta property="og:type" content="website";
+                meta property="og:locale" content="fr_FR";
+                meta property="og:site_name" content="Régates d'Arthur Puechberty";
+                meta property="og:image" content={ (SITE) (crate::assets::url("og/card.jpg")) };
+                meta property="og:image:width" content="1200";
+                meta property="og:image:height" content="630";
+                meta property="og:image:alt" content="Arthur Puechberty, toutes mes régates depuis 2018";
+                meta name="twitter:card" content="summary_large_image";
+                @if let Some(j) = &p.jsonld { (jsonld(j)) }
                 meta name="theme-color" content="#f8f7f2";
                 link rel="preload" href=(crate::assets::url("fonts/dm-sans.woff2")) as="font" type="font/woff2" crossorigin;
                 link rel="stylesheet" href=(crate::assets::url("css/site.css"));
@@ -151,6 +169,22 @@ pub fn gabarit(p: Page, contenu: Markup) -> String {
         }
     };
     doc.into_string()
+}
+
+/// Données structurées schema.org, échappées comme `json_script`.
+pub fn jsonld(valeur: &serde_json::Value) -> Markup {
+    let s = serde_json::to_string(valeur).expect("json").replace('<', "\\u003c");
+    html! { script type="application/ld+json" { (PreEscaped(s)) } }
+}
+
+/// L'auteur des pages, pour les données structurées.
+pub fn auteur() -> serde_json::Value {
+    serde_json::json!({
+        "@type": "Person",
+        "name": "Arthur Puechberty",
+        "url": "https://portfolio.arthurp.fr",
+        "sameAs": ["https://github.com/arthur-pbty", "https://www.instagram.com/arthur.pbty", "https://links.arthurp.fr", "https://sailstats.arthurp.fr/p/1443697B"]
+    })
 }
 
 /// JSON sûr à placer dans un `<script type="application/json">`.

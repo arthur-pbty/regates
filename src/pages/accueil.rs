@@ -204,7 +204,16 @@ pub fn page(cache: &Cache, contenu: &Contenu, entries: &[Entry], href: &dyn Fn(&
             }
         }))
     };
-    gabarit(Page { titre: "Arthur Puechberty — toutes mes régates", description: &description, chemin: "/", carte: !lieux.is_empty() }, contenu_page)
+    let jsonld = serde_json::json!({
+        "@context": "https://schema.org",
+        "@type": "ProfilePage",
+        "url": format!("{}/", super::composants::SITE),
+        "name": "Arthur Puechberty — toutes mes régates",
+        "description": description,
+        "inLanguage": "fr-FR",
+        "mainEntity": super::composants::auteur(),
+    });
+    gabarit(Page { titre: "Arthur Puechberty — toutes mes régates", description: &description, chemin: "/", carte: !lieux.is_empty(), indexable: true, jsonld: Some(jsonld) }, contenu_page)
 }
 
 fn titre(s: &str) -> String {

@@ -60,9 +60,13 @@ pub fn construire(cache: &Cache, contenu: &Contenu) -> Site {
         regates.insert(s[i].clone(), regate::page(e, &format!("/regates/{}/", s[i]), &prec));
     }
     let mut sitemap = String::from(r#"<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">"#);
-    sitemap += &format!("<url><loc>{}/</loc></url>", composants::SITE);
-    for k in &s {
-        sitemap += &format!("<url><loc>{}/regates/{k}/</loc></url>", composants::SITE);
+    // lastmod : dernière collecte pour l'accueil, fin de la régate (résultats définitifs) pour chaque page.
+    match cache.derniere_collecte {
+        Some(d) => sitemap += &format!("<url><loc>{}/</loc><lastmod>{}</lastmod></url>", composants::SITE, d.date_naive()),
+        None => sitemap += &format!("<url><loc>{}/</loc></url>", composants::SITE),
+    }
+    for (i, k) in s.iter().enumerate() {
+        sitemap += &format!("<url><loc>{}/regates/{k}/</loc><lastmod>{}</lastmod></url>", composants::SITE, entries[i].fin);
     }
     sitemap += "</urlset>";
     Site { accueil: accueil::page(cache, contenu, &entries, &href), regates, sitemap, photo: contenu.photo }
@@ -70,13 +74,31 @@ pub fn construire(cache: &Cache, contenu: &Contenu) -> Site {
 
 fn simple(titre: &str, texte: &str) -> String {
     composants::gabarit(
-        composants::Page { titre, description: texte, chemin: "/", carte: false },
+        composants::Page { titre, description: texte, chemin: "/", carte: false, indexable: false, jsonld: None },
         html! { section.sheet.fond-papier.message { h1 { (titre) } p { (texte) } p { a href="/" { "Retour à l'accueil" } } } },
     )
 }
 
 pub fn page_collecte() -> String {
     simple("Collecte en cours", "Les résultats sont en train d'être récupérés auprès de la FFVoile. Revenez dans quelques minutes.")
+}
+
+impl Site {
+    /// Adresses complètes des pages qui ont changé (ou sont nouvelles) par rapport à `ancien`.
+    pub fn pages_modifiees(&self, ancien: Option<&Site>) -> Vec<String> {
+        let mut urls = Vec::new();
+        if ancien.is_none_or(|a| a.accueil != self.accueil) {
+            urls.push(format!("{}/", composants::SITE));
+        }
+        let mut slugs: Vec<&String> = self.regates.keys().collect();
+        slugs.sort();
+        for k in slugs {
+            if ancien.and_then(|a| a.regates.get(k)) != self.regates.get(k) {
+                urls.push(format!("{}/regates/{k}/", composants::SITE));
+            }
+        }
+        urls
+    }
 }
 
 pub fn page_404() -> String {
