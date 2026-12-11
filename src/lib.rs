@@ -105,6 +105,14 @@ async fn favicon() -> Response {
     assets::servir(Path("favicon.ico".to_string())).await
 }
 
+async fn mentions_legales() -> Response {
+    html(StatusCode::OK, pages::legal::mentions_legales())
+}
+
+async fn confidentialite() -> Response {
+    html(StatusCode::OK, pages::legal::confidentialite())
+}
+
 async fn introuvable() -> Response {
     html(StatusCode::NOT_FOUND, site::page_404())
 }
@@ -114,6 +122,8 @@ pub fn app(state: AppState) -> Router {
         .route("/", get(accueil))
         .route("/regates/{slug}/", get(regate))
         .route("/regates/{slug}", get(sans_barre))
+        .route("/mentions-legales", get(mentions_legales))
+        .route("/confidentialite", get(confidentialite))
         .route("/sitemap.xml", get(sitemap))
         .route("/healthz", get(healthz))
         .route("/photo.jpg", get(photo))

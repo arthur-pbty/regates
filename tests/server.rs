@@ -29,3 +29,14 @@ async fn en_tetes_de_securite() {
     assert!(regates::CSP.contains("img-src 'self' https://tile.openstreetmap.org data:"));
     assert_eq!(r.headers()["x-content-type-options"], "nosniff");
 }
+
+#[tokio::test]
+async fn pages_legales() {
+    for (chemin, titre) in [("/mentions-legales", "Mentions légales"), ("/confidentialite", "Confidentialité")] {
+        let r = get(chemin).await;
+        assert_eq!(r.status(), 200, "{chemin}");
+        let corps = String::from_utf8(http_body_util::BodyExt::collect(r.into_body()).await.unwrap().to_bytes().to_vec()).unwrap();
+        assert!(corps.contains(&format!("<h1>{titre}</h1>")), "{chemin}");
+        assert!(corps.contains(r#"href="/mentions-legales""#) && corps.contains(r#"href="/confidentialite""#), "liens du pied absents sur {chemin}");
+    }
+}

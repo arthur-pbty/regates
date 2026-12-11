@@ -159,6 +159,7 @@ pub fn gabarit(p: Page, contenu: Markup) -> String {
                 footer.website-footer {
                     span { "© 2026 Arthur Puechberty" }
                     span { "Résultats officiels collectés chaque semaine depuis la FFVoile · météo Open-Meteo · cartes © OpenStreetMap" }
+                    span.liens-legaux { a href="/mentions-legales" { "Mentions légales" } " · " a href="/confidentialite" { "Confidentialité" } }
                 }
                 @if p.carte {
                     script src=(crate::assets::url("vendor/leaflet/leaflet.js")) {}
