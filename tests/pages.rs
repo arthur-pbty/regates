@@ -138,7 +138,7 @@ fn mes_sites(html: &str) -> Vec<String> {
 
 #[test]
 fn mes_sites_et_theme_clair() {
-    let attendu = ["https://arthurp.fr", "https://portfolio.arthurp.fr", "COURANT", "https://sailstats.arthurp.fr", "https://homelab.arthurp.fr", "https://links.arthurp.fr", "https://contact.arthurp.fr", "https://clock.arthurp.fr"];
+    let attendu = ["https://arthurp.fr", "https://portfolio.arthurp.fr", "COURANT", "https://sailstats.arthurp.fr", "https://devstats.arthurp.fr", "https://homelab.arthurp.fr", "https://links.arthurp.fr", "https://contact.arthurp.fr", "https://clock.arthurp.fr"];
     let s = site();
     assert_eq!(mes_sites(&s.accueil), attendu);
     assert!(s.accueil.contains(r##"href="#mes-sites""##), "bouton « Tous mes sites » absent");
