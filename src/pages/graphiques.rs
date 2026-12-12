@@ -1,11 +1,12 @@
 //! Graphiques SVG générés côté serveur (aucune bibliothèque, aucun style en ligne).
 
 use crate::model::ClassementAnnee;
-use crate::pages::composants::{milliers, ordinal};
+use crate::pages::composants::{milliers_l, ordinal_l};
+use crate::Langue;
 use maud::{html, Markup, PreEscaped};
 
 /// Classement national par année, échelle logarithmique, 1er en haut.
-pub fn progression(classements: &[ClassementAnnee]) -> Option<Markup> {
+pub fn progression(classements: &[ClassementAnnee], l: Langue) -> Option<Markup> {
     let mut pts: Vec<(i32, u32, u32)> = classements.iter().filter_map(|c| c.national.map(|(p, n)| (c.annee, p, n))).collect();
     pts.sort();
     if pts.len() < 2 {
@@ -15,18 +16,18 @@ pub fn progression(classements: &[ClassementAnnee]) -> Option<Markup> {
     let pire = pts.iter().map(|p| p.1).max().unwrap_or(1).max(10) as f64;
     let y = |rang: u32| my + ((rang.max(1) as f64).ln() / pire.ln()) * (h - 2.0 * my);
     let x = |i: usize| mx + i as f64 * (w - 2.0 * mx) / (pts.len() - 1) as f64;
-    let mut svg = format!(r#"<svg class="progression" viewBox="0 0 {w} {h}" role="img" aria-label="Classement national FFV par année">"#);
+    let mut svg = format!(r#"<svg class="progression" viewBox="0 0 {w} {h}" role="img" aria-label="{}">"#, l.t("Classement national FFV par année", "FFV national ranking by year"));
     for rang in [1u32, 10, 100, 1000, 10000, 100000] {
         if (rang as f64) <= pire {
-            svg += &format!(r#"<line class="grille" x1="{mx}" x2="{}" y1="{y:.1}" y2="{y:.1}"/><text class="axe" x="{}" y="{:.1}">{}</text>"#, w - mx, mx - 8.0, y(rang) + 4.0, milliers(rang as u64), y = y(rang));
+            svg += &format!(r#"<line class="grille" x1="{mx}" x2="{}" y1="{y:.1}" y2="{y:.1}"/><text class="axe" x="{}" y="{:.1}">{}</text>"#, w - mx, mx - 8.0, y(rang) + 4.0, milliers_l(rang as u64, l), y = y(rang));
         }
     }
     let ligne: Vec<String> = pts.iter().enumerate().map(|(i, p)| format!("{:.1},{:.1}", x(i), y(p.1))).collect();
     svg += &format!(r#"<polyline class="courbe" points="{}"/>"#, ligne.join(" "));
     for (i, (annee, rang, total)) in pts.iter().enumerate() {
         svg += &format!(
-            r#"<circle class="point" cx="{:.1}" cy="{:.1}" r="5"><title>{annee} : {} sur {}</title></circle><text class="annee" x="{:.1}" y="{}">{annee}</text><text class="etiquette" x="{:.1}" y="{:.1}">{}</text>"#,
-            x(i), y(*rang), ordinal(*rang), milliers(*total as u64), x(i), h - 8.0, x(i), y(*rang) - 11.0, ordinal(*rang)
+            r#"<circle class="point" cx="{:.1}" cy="{:.1}" r="5"><title>{annee}{} {} {} {}</title></circle><text class="annee" x="{:.1}" y="{}">{annee}</text><text class="etiquette" x="{:.1}" y="{:.1}">{}</text>"#,
+            x(i), y(*rang), l.t(" :", ":"), ordinal_l(*rang, l), l.t("sur", "out of"), milliers_l(*total as u64, l), x(i), h - 8.0, x(i), y(*rang) - 11.0, ordinal_l(*rang, l)
         );
     }
     svg += "</svg>";

@@ -1,14 +1,15 @@
 //! Mentions légales et confidentialité (texte commun aux sites d'arthurp.fr, adapté à Régates).
 
 use crate::pages::composants::{gabarit, Page};
+use crate::Langue;
 use maud::{html, Markup};
 
-fn page(titre: &str, description: &str, chemin: &str, h1: &str, corps: Markup) -> String {
+fn page(l: Langue, autre: &str, titre: &str, description: &str, chemin: &str, h1: &str, corps: Markup) -> String {
     gabarit(
-        Page { titre, description, chemin, carte: false, indexable: true, jsonld: None },
+        Page { langue: l, autre, titre, description, chemin, carte: false, indexable: true, jsonld: None },
         html! {
             article.sheet.fond-papier.legal {
-                div.section-top { a.kicker.retour href="/" { "← Retour à l'accueil" } span.kicker { "Informations du site" } }
+                div.section-top { a.kicker.retour href=(l.t("/", "/en/")) { (l.t("← Retour à l'accueil", "← Back to home")) } span.kicker { (l.t("Informations du site", "About this site")) } }
                 h1 { (h1) }
                 (corps)
             }
@@ -18,6 +19,8 @@ fn page(titre: &str, description: &str, chemin: &str, h1: &str, corps: Markup) -
 
 pub fn mentions_legales() -> String {
     page(
+        Langue::Fr,
+        "/en/legal-notice",
         "Mentions légales — Régates d'Arthur Puechberty",
         "Mentions légales de regates.arthurp.fr : éditeur, hébergement, sources des données.",
         "/mentions-legales",
@@ -41,6 +44,8 @@ pub fn mentions_legales() -> String {
 
 pub fn confidentialite() -> String {
     page(
+        Langue::Fr,
+        "/en/privacy",
         "Confidentialité — Régates d'Arthur Puechberty",
         "Confidentialité sur regates.arthurp.fr : aucun cookie, aucune statistique, cartes OpenStreetMap.",
         "/confidentialite",
@@ -52,6 +57,8 @@ pub fn confidentialite() -> String {
             p { "Les cartes affichent des tuiles chargées directement depuis les serveurs d'" a href="https://www.openstreetmap.org" { "OpenStreetMap" } ", qui reçoivent à cette occasion l'adresse IP du visiteur (voir la " a href="https://osmfoundation.org/wiki/Privacy_Policy" { "politique de confidentialité de la fondation OpenStreetMap" } ")." }
             h2 { "Météo et positions" }
             p { "La météo (Open-Meteo) et la position des plans d'eau (Nominatim, Base Adresse Nationale) sont récupérées par le serveur lors de la collecte hebdomadaire, puis gardées en cache. Votre navigateur ne contacte pas ces services et aucune donnée sur les visiteurs ne leur est transmise." }
+            h2 { "Choix de langue" }
+            p { "Si vous fermez le bandeau qui propose la version anglaise, ce choix est enregistré dans votre navigateur (stockage local) pour ne plus l'afficher. Il n'est jamais envoyé au serveur." }
             h2 { "Données affichées" }
             p { "Les résultats publiés ici sont ceux d'Arthur Puechberty, l'éditeur du site, tels que publiés par la FFVoile. Aucune date de naissance ni coordonnée n'est reprise. Les classements peuvent citer des noms de bateaux ; pour toute demande de correction ou de retrait, écrire à l'adresse ci-dessous." }
             h2 { "Journaux techniques" }
@@ -62,6 +69,62 @@ pub fn confidentialite() -> String {
             p { "En suivant un lien vers la FFVoile, un réseau social ou un site externe, ce sont les règles de confidentialité de ce service qui s'appliquent." }
             h2 { "Contact" }
             p { "Pour toute question : " a href="https://contact.arthurp.fr" { "contact.arthurp.fr" } " ou " a href="mailto:contact@arthurp.fr" { "contact@arthurp.fr" } "." }
+        },
+    )
+}
+
+pub fn legal_notice() -> String {
+    page(
+        Langue::En,
+        "/mentions-legales",
+        "Legal notice — Arthur Puechberty's regattas",
+        "Legal notice for regates.arthurp.fr: publisher, hosting, data sources.",
+        "/en/legal-notice",
+        "Legal notice",
+        html! {
+            h2 { "Publisher" }
+            p { "Arthur Puechberty" br; "This site presents Arthur Puechberty's racing results." br; "Contact: " a href="https://contact.arthurp.fr/en/" { "contact.arthurp.fr" } " or " a href="mailto:contact@arthurp.fr" { "contact@arthurp.fr" } }
+            h2 { "Hosting and domain name" }
+            p { "This site is hosted on a personal computing infrastructure (self-hosted), run by the publisher in France." }
+            p { "The domain name " strong { "arthurp.fr" } " is registered with " strong { "OVHcloud" } " as registrar. OVHcloud does not host the pages of this site." }
+            h2 { "Data sources" }
+            p { "Results are taken from the official rankings published by the " a href="https://regates.ffvoile.fr" { "French Sailing Federation" } " (FFVoile), completed by hand for a few regattas abroad. This site is not affiliated with the FFVoile." }
+            p { "Weather: " a href="https://open-meteo.com" { "Open-Meteo" } " (CC BY 4.0 licence). Venue positions: " a href="https://nominatim.openstreetmap.org" { "Nominatim" } " and the Base Adresse Nationale. Map tiles: © " a href="https://www.openstreetmap.org/copyright" { "OpenStreetMap" } " contributors (ODbL licence)." }
+            h2 { "Intellectual property" }
+            p { "The text, photos and graphics specific to this site are reserved unless stated otherwise. Partners' trademarks and logos remain the property of their owners." }
+            h2 { "External links" }
+            p { "The site links to the FFVoile, regatta organisers, partners, social networks and the other arthurp.fr sites. Their content and privacy practices are the responsibility of their respective publishers." }
+        },
+    )
+}
+
+pub fn privacy() -> String {
+    page(
+        Langue::En,
+        "/confidentialite",
+        "Privacy — Arthur Puechberty's regattas",
+        "Privacy on regates.arthurp.fr: no cookies, no analytics, OpenStreetMap maps.",
+        "/en/privacy",
+        "Privacy",
+        html! {
+            h2 { "No data collection" }
+            p { "This site sets no cookies, has no analytics or advertising, offers no forms and creates no accounts. The filters on the regatta list run in your browser and save nothing." }
+            h2 { "Maps" }
+            p { "Maps show tiles loaded directly from the " a href="https://www.openstreetmap.org" { "OpenStreetMap" } " servers, which receive the visitor's IP address in the process (see the " a href="https://osmfoundation.org/wiki/Privacy_Policy" { "OpenStreetMap Foundation privacy policy" } ")." }
+            h2 { "Weather and positions" }
+            p { "The weather (Open-Meteo) and venue positions (Nominatim, Base Adresse Nationale) are fetched by the server during the weekly collection, then cached. Your browser does not contact these services and no data about visitors is sent to them." }
+            h2 { "Language choice" }
+            p { "If you close the banner that suggests the French version, this choice is saved in your browser (local storage) so that it is not shown again. It is never sent to the server." }
+            h2 { "Data shown" }
+            p { "The results published here are those of Arthur Puechberty, the publisher of this site, as published by the FFVoile. No date of birth or contact details are included. Rankings may mention boat names; for any correction or removal request, write to the address below." }
+            h2 { "Technical logs" }
+            p { "Like any web server, the reverse proxy may briefly keep technical logs (IP address, date, page requested) to keep the site secure and working. They are never sold or used for any other purpose." }
+            h2 { "Fonts" }
+            p { "Fonts are served from this site: no request is made to Google Fonts or any other third-party service." }
+            h2 { "External links" }
+            p { "When you follow a link to the FFVoile, a social network or another external site, that service's privacy rules apply." }
+            h2 { "Contact" }
+            p { "Any questions: " a href="https://contact.arthurp.fr/en/" { "contact.arthurp.fr" } " or " a href="mailto:contact@arthurp.fr" { "contact@arthurp.fr" } "." }
         },
     )
 }

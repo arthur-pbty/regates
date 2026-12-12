@@ -91,6 +91,13 @@ pub async fn meteo(src: &dyn Fetch, lieu: &Lieu, debut: NaiveDate, fin: NaiveDat
 
 /// Direction d'où vient le vent, en 16 secteurs.
 pub fn direction_texte(deg: f64) -> &'static str {
+    direction_texte_l(deg, crate::Langue::Fr)
+}
+
+/// Rose des vents en 16 directions (« SO » en français, « SW » en anglais).
+pub fn direction_texte_l(deg: f64, l: crate::Langue) -> &'static str {
     const S: [&str; 16] = ["N", "NNE", "NE", "ENE", "E", "ESE", "SE", "SSE", "S", "SSO", "SO", "OSO", "O", "ONO", "NO", "NNO"];
-    S[(((deg.rem_euclid(360.0) + 11.25) / 22.5) as usize) % 16]
+    const EN: [&str; 16] = ["N", "NNE", "NE", "ENE", "E", "ESE", "SE", "SSE", "S", "SSW", "SW", "WSW", "W", "WNW", "NW", "NNW"];
+    let i = (((deg.rem_euclid(360.0) + 11.25) / 22.5) as usize) % 16;
+    l.t(S[i], EN[i])
 }

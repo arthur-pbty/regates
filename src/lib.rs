@@ -5,6 +5,7 @@ pub mod cache;
 pub mod collecte;
 pub mod http;
 pub mod indexnow;
+pub mod langue;
 pub mod lieu;
 pub mod meteo;
 pub mod contenu;
@@ -29,6 +30,7 @@ use tokio::sync::RwLock;
 
 pub const CSP: &str = "default-src 'self'; img-src 'self' https://tile.openstreetmap.org data:; style-src 'self'; script-src 'self'; font-src 'self'; frame-ancestors 'none'";
 
+pub use langue::Langue;
 pub use site::Site;
 
 /// État de la dernière collecte.
@@ -66,27 +68,61 @@ async fn securite(req: Request, next: Next) -> Response {
 }
 
 fn html(code: StatusCode, corps: String) -> Response {
+    html_l(Langue::Fr, code, corps)
+}
+
+/// Page HTML avec son en-tête Content-Language.
+fn html_l(l: Langue, code: StatusCode, corps: String) -> Response {
     let mut r = (code, Html(corps)).into_response();
     r.headers_mut().insert(header::CACHE_CONTROL, HeaderValue::from_static("public, max-age=600"));
+    r.headers_mut().insert(header::CONTENT_LANGUAGE, HeaderValue::from_static(l.code()));
     r
 }
 
-async fn accueil(State(s): State<AppState>) -> Response {
+async fn accueil_l(s: AppState, l: Langue) -> Response {
     match s.site.read().await.as_ref() {
-        Some(site) => html(StatusCode::OK, site.accueil.clone()),
-        None => html(StatusCode::OK, site::page_collecte()),
+        Some(site) => html_l(l, StatusCode::OK, l.t(&site.accueil, &site.accueil_en).to_string()),
+        None => html_l(l, StatusCode::OK, site::page_collecte_l(l)),
+    }
+}
+
+async fn accueil(State(s): State<AppState>) -> Response {
+    accueil_l(s, Langue::Fr).await
+}
+
+async fn accueil_en(State(s): State<AppState>) -> Response {
+    accueil_l(s, Langue::En).await
+}
+
+async fn regate_l(s: AppState, slug: String, l: Langue) -> Response {
+    let page = s.site.read().await.as_ref().and_then(|site| match l {
+        Langue::Fr => site.regates.get(&slug).cloned(),
+        Langue::En => site.regates_en.get(&slug).cloned(),
+    });
+    match page {
+        Some(p) => html_l(l, StatusCode::OK, p),
+        None => html_l(l, StatusCode::NOT_FOUND, site::page_404_l(l)),
     }
 }
 
 async fn regate(State(s): State<AppState>, Path(slug): Path<String>) -> Response {
-    match s.site.read().await.as_ref().and_then(|site| site.regates.get(&slug).cloned()) {
-        Some(p) => html(StatusCode::OK, p),
-        None => html(StatusCode::NOT_FOUND, site::page_404()),
-    }
+    regate_l(s, slug, Langue::Fr).await
+}
+
+async fn regate_en(State(s): State<AppState>, Path(slug): Path<String>) -> Response {
+    regate_l(s, slug, Langue::En).await
 }
 
 async fn sans_barre(Path(slug): Path<String>) -> Response {
     (StatusCode::PERMANENT_REDIRECT, [(header::LOCATION, format!("/regates/{slug}/"))]).into_response()
+}
+
+async fn sans_barre_en(Path(slug): Path<String>) -> Response {
+    (StatusCode::PERMANENT_REDIRECT, [(header::LOCATION, format!("/en/regates/{slug}/"))]).into_response()
+}
+
+async fn vers_en() -> Response {
+    (StatusCode::PERMANENT_REDIRECT, [(header::LOCATION, "/en/")]).into_response()
 }
 
 async fn sitemap(State(s): State<AppState>) -> Response {
@@ -113,8 +149,17 @@ async fn confidentialite() -> Response {
     html(StatusCode::OK, pages::legal::confidentialite())
 }
 
-async fn introuvable() -> Response {
-    html(StatusCode::NOT_FOUND, site::page_404())
+async fn legal_notice() -> Response {
+    html_l(Langue::En, StatusCode::OK, pages::legal::legal_notice())
+}
+
+async fn privacy() -> Response {
+    html_l(Langue::En, StatusCode::OK, pages::legal::privacy())
+}
+
+async fn introuvable(uri: axum::http::Uri) -> Response {
+    let l = if uri.path().starts_with("/en/") { Langue::En } else { Langue::Fr };
+    html_l(l, StatusCode::NOT_FOUND, site::page_404_l(l))
 }
 
 pub fn app(state: AppState) -> Router {
@@ -124,6 +169,12 @@ pub fn app(state: AppState) -> Router {
         .route("/regates/{slug}", get(sans_barre))
         .route("/mentions-legales", get(mentions_legales))
         .route("/confidentialite", get(confidentialite))
+        .route("/en", get(vers_en))
+        .route("/en/", get(accueil_en))
+        .route("/en/regates/{slug}/", get(regate_en))
+        .route("/en/regates/{slug}", get(sans_barre_en))
+        .route("/en/legal-notice", get(legal_notice))
+        .route("/en/privacy", get(privacy))
         .route("/sitemap.xml", get(sitemap))
         .route("/healthz", get(healthz))
         .route("/photo.jpg", get(photo))

@@ -5,12 +5,16 @@ use crate::contenu::Contenu;
 use crate::model::Entry;
 use crate::pages::{accueil, composants, regate};
 use crate::stats::participations_precedentes;
+use crate::Langue;
 use maud::html;
 use std::collections::HashMap;
 
 pub struct Site {
     pub accueil: String,
     pub regates: HashMap<String, String>,
+    /// Les mêmes pages en anglais (/en/ et /en/regates/<slug>/).
+    pub accueil_en: String,
+    pub regates_en: HashMap<String, String>,
     pub sitemap: String,
     pub photo: Option<&'static [u8]>,
 }
@@ -54,33 +58,63 @@ pub fn construire(cache: &Cache, contenu: &Contenu) -> Site {
     let s = slugs(&entries);
     let index: HashMap<*const Entry, usize> = entries.iter().enumerate().map(|(i, e)| (e as *const Entry, i)).collect();
     let href = |e: &Entry| format!("/regates/{}/", s[index[&(e as *const Entry)]]);
+    let href_en = |e: &Entry| format!("/en/regates/{}/", s[index[&(e as *const Entry)]]);
     let mut regates = HashMap::new();
+    let mut regates_en = HashMap::new();
     for (i, e) in entries.iter().enumerate() {
-        let prec: Vec<(&Entry, String)> = participations_precedentes(e, &entries, &contenu.alias).into_iter().map(|p| (p, href(p))).collect();
-        regates.insert(s[i].clone(), regate::page(e, &format!("/regates/{}/", s[i]), &prec));
+        let precedentes = participations_precedentes(e, &entries, &contenu.alias);
+        let prec: Vec<(&Entry, String)> = precedentes.iter().map(|p| (*p, href(p))).collect();
+        let prec_en: Vec<(&Entry, String)> = precedentes.iter().map(|p| (*p, href_en(p))).collect();
+        let (fr, en) = (format!("/regates/{}/", s[i]), format!("/en/regates/{}/", s[i]));
+        regates.insert(s[i].clone(), regate::page(e, &fr, &en, &prec, Langue::Fr));
+        regates_en.insert(s[i].clone(), regate::page(e, &en, &fr, &prec_en, Langue::En));
     }
-    let mut sitemap = String::from(r#"<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">"#);
+    let site = composants::SITE;
+    let alternes = |fr: &str, en: &str| format!(r#"<xhtml:link rel="alternate" hreflang="fr" href="{site}{fr}"/><xhtml:link rel="alternate" hreflang="en" href="{site}{en}"/><xhtml:link rel="alternate" hreflang="x-default" href="{site}{fr}"/>"#);
+    let mut sitemap = String::from(r#"<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">"#);
     // lastmod : dernière collecte pour l'accueil, fin de la régate (résultats définitifs) pour chaque page.
-    match cache.derniere_collecte {
-        Some(d) => sitemap += &format!("<url><loc>{}/</loc><lastmod>{}</lastmod></url>", composants::SITE, d.date_naive()),
-        None => sitemap += &format!("<url><loc>{}/</loc></url>", composants::SITE),
+    let lastmod = cache.derniere_collecte.map(|d| format!("<lastmod>{}</lastmod>", d.date_naive())).unwrap_or_default();
+    for chemin in ["/", "/en/"] {
+        sitemap += &format!("<url><loc>{site}{chemin}</loc>{lastmod}{}</url>", alternes("/", "/en/"));
     }
     for (i, k) in s.iter().enumerate() {
-        sitemap += &format!("<url><loc>{}/regates/{k}/</loc><lastmod>{}</lastmod></url>", composants::SITE, entries[i].fin);
+        let (fr, en) = (format!("/regates/{k}/"), format!("/en/regates/{k}/"));
+        for chemin in [&fr, &en] {
+            sitemap += &format!("<url><loc>{site}{chemin}</loc><lastmod>{}</lastmod>{}</url>", entries[i].fin, alternes(&fr, &en));
+        }
+    }
+    for (fr, en) in [("/mentions-legales", "/en/legal-notice"), ("/confidentialite", "/en/privacy")] {
+        for chemin in [fr, en] {
+            sitemap += &format!("<url><loc>{site}{chemin}</loc>{}</url>", alternes(fr, en));
+        }
     }
     sitemap += "</urlset>";
-    Site { accueil: accueil::page(cache, contenu, &entries, &href), regates, sitemap, photo: contenu.photo }
+    Site {
+        accueil: accueil::page(cache, contenu, &entries, &href, Langue::Fr),
+        accueil_en: accueil::page(cache, contenu, &entries, &href_en, Langue::En),
+        regates,
+        regates_en,
+        sitemap,
+        photo: contenu.photo,
+    }
 }
 
-fn simple(titre: &str, texte: &str) -> String {
+fn simple(l: Langue, titre: &str, texte: &str) -> String {
     composants::gabarit(
-        composants::Page { titre, description: texte, chemin: "/", carte: false, indexable: false, jsonld: None },
-        html! { section.sheet.fond-papier.message { h1 { (titre) } p { (texte) } p { a href="/" { "Retour à l'accueil" } } } },
+        composants::Page { langue: l, autre: l.t("/en/", "/"), titre, description: texte, chemin: l.t("/", "/en/"), carte: false, indexable: false, jsonld: None },
+        html! { section.sheet.fond-papier.message { h1 { (titre) } p { (texte) } p { a href=(l.t("/", "/en/")) { (l.t("Retour à l'accueil", "Back to home")) } } } },
     )
 }
 
 pub fn page_collecte() -> String {
-    simple("Collecte en cours", "Les résultats sont en train d'être récupérés auprès de la FFVoile. Revenez dans quelques minutes.")
+    page_collecte_l(Langue::Fr)
+}
+
+pub fn page_collecte_l(l: Langue) -> String {
+    match l {
+        Langue::Fr => simple(l, "Collecte en cours", "Les résultats sont en train d'être récupérés auprès de la FFVoile. Revenez dans quelques minutes."),
+        Langue::En => simple(l, "Collecting results", "The results are being fetched from the FFVoile. Please come back in a few minutes."),
+    }
 }
 
 impl Site {
@@ -89,12 +123,14 @@ impl Site {
         let mut urls = Vec::new();
         if ancien.is_none_or(|a| a.accueil != self.accueil) {
             urls.push(format!("{}/", composants::SITE));
+            urls.push(format!("{}/en/", composants::SITE));
         }
         let mut slugs: Vec<&String> = self.regates.keys().collect();
         slugs.sort();
         for k in slugs {
             if ancien.and_then(|a| a.regates.get(k)) != self.regates.get(k) {
                 urls.push(format!("{}/regates/{k}/", composants::SITE));
+                urls.push(format!("{}/en/regates/{k}/", composants::SITE));
             }
         }
         urls
@@ -102,5 +138,12 @@ impl Site {
 }
 
 pub fn page_404() -> String {
-    simple("Page introuvable", "Cette régate n'existe pas, ou son adresse a changé.")
+    page_404_l(Langue::Fr)
+}
+
+pub fn page_404_l(l: Langue) -> String {
+    match l {
+        Langue::Fr => simple(l, "Page introuvable", "Cette régate n'existe pas, ou son adresse a changé."),
+        Langue::En => simple(l, "Page not found", "This regatta does not exist, or its address has changed."),
+    }
 }

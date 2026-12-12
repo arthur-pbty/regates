@@ -156,3 +156,72 @@ fn pas_de_debordement_sur_telephone() {
     assert!(css.contains(".page-stack{grid-template-columns:minmax(0,1fr)}"), "grille des feuilles non rétrécissable");
     assert!(css.contains(".par-annee{min-width:0"), "tableau par année trop large sur téléphone");
 }
+
+#[test]
+fn versions_anglaises() {
+    let s = site();
+    let a = &s.accueil_en;
+    assert!(a.contains(r#"<html lang="en">"#));
+    assert!(a.contains("17 regattas"), "phrase anglaise absente");
+    assert!(a.contains(&format!("/en/regates/{GPEN}/")), "lien vers la page anglaise de la régate");
+    assert!(a.contains(r#"hreflang="fr" href="https://regates.arthurp.fr/""#));
+    assert!(a.contains("og/card-en.jpg"));
+    for mot in ["Toutes les régates", "victoires", "Partenaires", "Mentions légales", " sur ", "Comment lire"] {
+        assert!(!a.contains(mot), "« {mot} » encore en français sur l'accueil anglais");
+    }
+    let p = &s.regates_en[GPEN];
+    for attendu in ["1st out of 15 boats", "Crew", "Hydrophobic", "title=\"Disqualified\"", "Rade de Brest", "Source: FFVoile", "knots", r#"href="/regates/2026-gpen-cf-monotypes-habitables/" hreflang="fr""#] {
+        assert!(p.contains(attendu), "absent de la page anglaise : {attendu}");
+    }
+    assert_eq!(s.regates_en.len(), s.regates.len());
+    let attendu = ["https://arthurp.fr/en", "https://portfolio.arthurp.fr/en", "COURANT", "https://sailstats.arthurp.fr/en", "https://devstats.arthurp.fr/en", "https://homelab.arthurp.fr/en", "https://links.arthurp.fr/en", "https://contact.arthurp.fr/en", "https://clock.arthurp.fr/en"];
+    assert_eq!(mes_sites(a), attendu);
+    assert!(s.accueil.contains(r#"href="/en/" hreflang="en""#), "bouton EN absent de l'accueil français");
+    assert!(s.sitemap.contains(&format!("<loc>https://regates.arthurp.fr/en/regates/{GPEN}/</loc>")));
+    assert!(s.sitemap.contains("<loc>https://regates.arthurp.fr/en/privacy</loc>"));
+    assert_eq!(s.sitemap.matches("<loc>").count(), 2 * (s.regates.len() + 3));
+}
+
+#[test]
+fn indexnow_signale_les_deux_langues() {
+    let s = site();
+    let urls = s.pages_modifiees(None);
+    assert!(urls.contains(&"https://regates.arthurp.fr/en/".to_string()));
+    assert!(urls.contains(&format!("https://regates.arthurp.fr/en/regates/{GPEN}/")));
+}
+
+#[test]
+fn dates_et_places_en_anglais() {
+    use regates::pages::composants::{dates_l, ordinal_l};
+    use regates::Langue;
+    let d = |s: &str| chrono::NaiveDate::parse_from_str(s, "%Y-%m-%d").unwrap();
+    assert_eq!(dates_l(d("2026-05-14"), d("2026-05-16"), Langue::En), "14–16 May 2026");
+    assert_eq!(dates_l(d("2026-04-30"), d("2026-05-02"), Langue::En), "30 April – 2 May 2026");
+    assert_eq!(ordinal_l(1, Langue::En), "1st");
+    assert_eq!(ordinal_l(2, Langue::En), "2nd");
+    assert_eq!(ordinal_l(13, Langue::En), "13th");
+    assert_eq!(ordinal_l(22, Langue::En), "22nd");
+    assert_eq!(ordinal_l(1500, Langue::En), "1,500th");
+}
+
+#[tokio::test]
+async fn routes_anglaises() {
+    let state = AppState::default();
+    *state.site.write().await = Some(site());
+    let (st, body) = get(state.clone(), "/en/").await;
+    assert_eq!(st, 200);
+    assert!(body.contains(r#"<html lang="en">"#));
+    assert_eq!(get(state.clone(), &format!("/en/regates/{GPEN}/")).await.0, 200);
+    let (st, body) = get(state.clone(), "/en/regates/inconnue/").await;
+    assert_eq!(st, 404);
+    assert!(body.contains("Page not found"));
+    assert_eq!(get(state.clone(), "/en/legal-notice").await.0, 200);
+    assert_eq!(get(state.clone(), "/en/privacy").await.0, 200);
+    let r = app(state.clone()).oneshot(Request::get("/en").body(Body::empty()).unwrap()).await.unwrap();
+    assert_eq!(r.status(), 308);
+    assert_eq!(r.headers()["location"], "/en/");
+    let r = app(state.clone()).oneshot(Request::get("/en/").body(Body::empty()).unwrap()).await.unwrap();
+    assert_eq!(r.headers()["content-language"], "en");
+    let (_, body) = get(AppState::default(), "/en/").await;
+    assert!(body.contains("Collecting results"));
+}

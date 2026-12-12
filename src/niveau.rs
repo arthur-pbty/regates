@@ -26,13 +26,17 @@ impl Categorie {
     ];
 
     pub fn libelle(&self) -> &'static str {
+        self.libelle_l(crate::Langue::Fr)
+    }
+
+    pub fn libelle_l(&self, l: crate::Langue) -> &'static str {
         match self {
             Categorie::International => "International",
-            Categorie::ChampionnatDeFrance => "Championnat de France",
+            Categorie::ChampionnatDeFrance => l.t("Championnat de France", "French championship"),
             Categorie::National => "National",
-            Categorie::Interregional => "Interrégional",
-            Categorie::Regional => "Régional",
-            Categorie::Departemental => "Départemental",
+            Categorie::Interregional => l.t("Interrégional", "Interregional"),
+            Categorie::Regional => l.t("Régional", "Regional"),
+            Categorie::Departemental => l.t("Départemental", "Departmental"),
             Categorie::Club => "Club",
         }
     }

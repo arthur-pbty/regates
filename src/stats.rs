@@ -158,7 +158,23 @@ pub fn participations_precedentes<'a>(e: &Entry, all: &'a [Entry], alias: &Alias
 
 /// Nom d'affichage d'un bateau FFV : traduit les catégories génériques, adoucit les capitales.
 pub fn nom_bateau(nom: &str) -> String {
+    nom_bateau_l(nom, crate::Langue::Fr)
+}
+
+pub fn nom_bateau_l(nom: &str, l: crate::Langue) -> String {
     let n = nom.trim();
+    if l == crate::Langue::En {
+        let en: &[(&str, &str)] = &[
+            ("intersérie dériveur temps compense", "Dinghies on handicap"),
+            ("intersérie catamaran temps compense", "Catamarans on handicap"),
+            ("intersérie dériveur flying boat", "Foiling dinghies"),
+            ("flotte collective dériveur solitaire", "Club single-handed dinghies"),
+            ("course par equipe dériveur double", "Double-handed dinghy team racing"),
+        ];
+        if let Some((_, v)) = en.iter().find(|(k, _)| *k == n.to_lowercase()) {
+            return v.to_string();
+        }
+    }
     let table: &[(&str, &str)] = &[
         ("open skiff mylar", "Open Skiff"),
         ("osiris habitable", "Osiris Habitable"),
