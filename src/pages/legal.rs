@@ -47,12 +47,14 @@ pub fn confidentialite() -> String {
         Langue::Fr,
         "/en/privacy",
         "Confidentialité — Régates d'Arthur Puechberty",
-        "Confidentialité sur regates.arthurp.fr : aucun cookie, aucune statistique, cartes OpenStreetMap.",
+        "Confidentialité sur regates.arthurp.fr : aucun cookie, mesure d'audience anonyme, cartes OpenStreetMap.",
         "/confidentialite",
         "Confidentialité",
         html! {
-            h2 { "Aucune collecte" }
-            p { "Ce site ne dépose aucun cookie, ne contient aucun outil de statistiques ni de publicité, ne propose aucun formulaire et ne crée aucun compte. Les filtres de la liste des régates fonctionnent dans votre navigateur, sans rien enregistrer." }
+            h2 { "Cookies et publicité" }
+            p { "Ce site ne dépose aucun cookie, ne contient aucune publicité, ne propose aucun formulaire et ne crée aucun compte. Les filtres de la liste des régates fonctionnent dans votre navigateur, sans rien enregistrer." }
+            h2 { "Mesure d'audience" }
+            p { "Les visites sont comptées avec Umami, un outil libre hébergé sur mon propre serveur : sans cookie, sans publicité ni revente, et sans conserver votre adresse IP (elle sert seulement à déduire le pays, puis n'est pas enregistrée). Les statistiques sont anonymes et agrégées : pages vues, pays, navigateur, système, taille d'écran et site d'origine." }
             h2 { "Cartes" }
             p { "Les cartes affichent des tuiles chargées directement depuis les serveurs d'" a href="https://www.openstreetmap.org" { "OpenStreetMap" } ", qui reçoivent à cette occasion l'adresse IP du visiteur (voir la " a href="https://osmfoundation.org/wiki/Privacy_Policy" { "politique de confidentialité de la fondation OpenStreetMap" } ")." }
             h2 { "Météo et positions" }
@@ -103,12 +105,14 @@ pub fn privacy() -> String {
         Langue::En,
         "/confidentialite",
         "Privacy — Arthur Puechberty's regattas",
-        "Privacy on regates.arthurp.fr: no cookies, no analytics, OpenStreetMap maps.",
+        "Privacy on regates.arthurp.fr: no cookies, anonymous audience measurement, OpenStreetMap maps.",
         "/en/privacy",
         "Privacy",
         html! {
-            h2 { "No data collection" }
-            p { "This site sets no cookies, has no analytics or advertising, offers no forms and creates no accounts. The filters on the regatta list run in your browser and save nothing." }
+            h2 { "Cookies and advertising" }
+            p { "This site sets no cookies, has no advertising, offers no forms and creates no accounts. The filters on the regatta list run in your browser and save nothing." }
+            h2 { "Audience measurement" }
+            p { "Visits are counted with Umami, an open-source tool hosted on my own server: no cookies, no advertising or resale, and your IP address is not stored (it is only used to work out the country, then discarded). Statistics are anonymous and aggregated: pages viewed, country, browser, operating system, screen size and referring site." }
             h2 { "Maps" }
             p { "Maps show tiles loaded directly from the " a href="https://www.openstreetmap.org" { "OpenStreetMap" } " servers, which receive the visitor's IP address in the process (see the " a href="https://osmfoundation.org/wiki/Privacy_Policy" { "OpenStreetMap Foundation privacy policy" } ")." }
             h2 { "Weather and positions" }
