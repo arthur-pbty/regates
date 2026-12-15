@@ -40,7 +40,7 @@ async fn ban(src: &dyn Fetch, q: &str, libelle: &str) -> Option<Lieu> {
     Some(Lieu { lat: *c.get(1)?, lon: *c.first()?, libelle: libelle.into(), source: "ban".into() })
 }
 
-fn titre(s: &str) -> String {
+pub fn titre(s: &str) -> String {
     s.split_whitespace()
         .map(|m| {
             let mut c = m.chars();

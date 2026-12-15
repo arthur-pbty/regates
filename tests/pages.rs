@@ -50,6 +50,38 @@ fn page_d_une_regate() {
     }
 }
 
+fn evenement(page: &str) -> serde_json::Value {
+    let debut = "<script type=\"application/ld+json\">";
+    let s = &page[page.find(debut).expect("JSON-LD absent") + debut.len()..];
+    serde_json::from_str(&s[..s.find("</script>").unwrap()]).unwrap()
+}
+
+/// Champs recommandés par Google pour les événements, sauf `offers` : une régate n'a pas de billetterie.
+#[test]
+fn donnees_structurees_completes() {
+    let mut entries = parse_resultats(&fx("resultats_2026.json")).unwrap();
+    let g = entries.iter_mut().find(|e| e.epreuve_id == Some(289686)).unwrap();
+    g.competition = Some(parse_competition(&fx("competition_139390.json")).unwrap());
+    g.lieu = Some(Lieu { lat: 48.30, lon: -4.40, libelle: "Rade de Brest".into(), source: "nominatim".into() });
+    let ville = g.competition.as_ref().unwrap().club_ville.clone().unwrap();
+    let cache = Cache { entries, classements: vec![], derniere_collecte: None };
+    let v = evenement(&construire(&cache, &contenu().unwrap()).regates[GPEN]);
+    assert!(v["image"][0].as_str().unwrap().starts_with("https://regates.arthurp.fr/assets/og/card.jpg"));
+    assert_eq!(v["performer"]["name"], "Arthur Puechberty");
+    assert!(v["organizer"]["url"].as_str().unwrap().starts_with("https://regates.ffvoile.fr/clubs/"));
+    assert_eq!(v["location"]["address"]["addressLocality"].as_str().unwrap().to_lowercase(), ville.to_lowercase());
+    assert_eq!(v["location"]["address"]["addressCountry"], "FR");
+    assert!(v.get("offers").is_none());
+}
+
+/// Un lieu corrigé à la main peut être loin du club (Rimini) : son libellé sert d'adresse.
+#[test]
+fn adresse_d_un_lieu_manuel() {
+    let s = site();
+    let p = s.regates.values().find(|p| p.contains("Rimini, Italie")).unwrap();
+    assert_eq!(evenement(p)["location"]["address"], "Rimini, Italie");
+}
+
 #[test]
 fn rien_de_personnel_ni_d_inventé() {
     let s = site();

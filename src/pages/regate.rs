@@ -167,13 +167,24 @@ pub fn page(e: &Entry, chemin: &str, autre: &str, precedentes: &[(&Entry, String
         "eventStatus": "https://schema.org/EventScheduled",
         "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
         "inLanguage": l.t("fr-FR", "en-GB"),
+        "image": [format!("{}{}", super::composants::SITE, crate::assets::url(l.t("og/card.jpg", "og/card-en.jpg")))],
         "competitor": super::composants::auteur(l),
+        "performer": super::composants::auteur(l),
     });
     if let Some(x) = &e.lieu {
         evenement["location"] = serde_json::json!({ "@type": "Place", "name": x.libelle, "geo": { "@type": "GeoCoordinates", "latitude": x.lat, "longitude": x.lon } });
+        // Lieu trouvé à partir de la ville du club ; un lieu corrigé à la main peut en être loin.
+        let ville = comp.and_then(|c| c.club_ville.as_deref()).filter(|_| x.source != "manuel");
+        evenement["location"]["address"] = match ville {
+            Some(v) => serde_json::json!({ "@type": "PostalAddress", "addressLocality": crate::lieu::titre(v), "addressCountry": "FR" }),
+            None => serde_json::json!(x.libelle),
+        };
     }
     if let Some(nom) = &e.club_nom {
         evenement["organizer"] = serde_json::json!({ "@type": "SportsOrganization", "name": nom });
+        if let Some(code) = &e.club_code {
+            evenement["organizer"]["url"] = serde_json::json!(format!("{FFV}/clubs/{code}/"));
+        }
     }
     gabarit(Page { langue: l, autre, titre: &titre, description: &description, chemin, carte: e.lieu.is_some(), indexable: true, jsonld: Some(evenement) }, contenu)
 }

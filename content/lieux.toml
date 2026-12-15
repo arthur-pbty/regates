@@ -4,3 +4,9 @@
 # lat = 48.30
 # lon = -4.40
 # libelle = "Rade de Brest"
+
+# Régate Nationale Open tour - étape 4 YCC : la FFVoile ne donne pas la ville du club
+[120539]
+lat = 47.5684
+lon = -3.0800
+libelle = "Baie de Quiberon - Carnac"
