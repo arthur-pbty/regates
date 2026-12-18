@@ -139,8 +139,8 @@ pub fn page(e: &Entry, chemin: &str, autre: &str, precedentes: &[(&Entry, String
                     }
                     @if let Some(id) = e.competition_id { li { a href={ (FFV) "/competitions/" (id) "/" } { (l.t("La compétition sur le site de la FFVoile", "The event on the FFVoile website")) } } }
                     @if let Some(id) = e.epreuve_id { li { a href={ (FFV) "/epreuves/" (id) "/resultats/" } { (l.t("Le classement officiel complet", "The full official results")) } } }
-                    @if let Some(s) = comp.and_then(|c| c.site.as_ref()) { li { a href=(s) rel="noopener" { (l.t("Site de la régate", "Regatta website")) } } }
-                    @if let Some(s) = comp.and_then(|c| c.avis_de_course.as_ref()) { li { a href=(s) rel="noopener" { (l.t("Avis de course", "Notice of race")) } } }
+                    @if let Some(s) = comp.and_then(|c| c.site.as_deref()).and_then(crate::ffv::lien_web) { li { a href=(s) rel="noopener" { (l.t("Site de la régate", "Regatta website")) } } }
+                    @if let Some(s) = comp.and_then(|c| c.avis_de_course.as_deref()).and_then(crate::ffv::lien_web) { li { a href=(s) rel="noopener" { (l.t("Avis de course", "Notice of race")) } } }
                     @if let Source::Manuelle { lien: Some(x) } = &e.source { li { a href=(x) rel="noopener" { (l.t("Résultats officiels", "Official results")) } } }
                 }
                 @if !precedentes.is_empty() {

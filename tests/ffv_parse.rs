@@ -81,3 +81,17 @@ fn classements() {
     assert_eq!(c.national, Some((964, 32341)));
     assert!(c.par_bateau.contains(&("Open 5.70".to_string(), 20, 196)));
 }
+
+#[test]
+fn liens_des_organisateurs_toujours_absolus() {
+    assert_eq!(lien_web("www.gpen.fr").as_deref(), Some("http://www.gpen.fr"));
+    assert_eq!(lien_web(" cntc.site ").as_deref(), Some("http://cntc.site"));
+    assert_eq!(lien_web("https://www.cnbo.fr/").as_deref(), Some("https://www.cnbo.fr/"));
+    assert_eq!(lien_web("HTTP://www.ycib.fr").as_deref(), Some("HTTP://www.ycib.fr"));
+    assert_eq!(lien_web("//cfj2021.ffvoile.fr/").as_deref(), Some("https://cfj2021.ffvoile.fr/"));
+    assert_eq!(lien_web(""), None);
+    assert_eq!(lien_web("javascript:alert(1)"), None);
+    assert_eq!(lien_web("mailto:club@exemple.fr"), None);
+    assert_eq!(lien_web("pas un site"), None);
+    assert_eq!(lien_web("/chemin/relatif"), None);
+}

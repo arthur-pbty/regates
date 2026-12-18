@@ -65,6 +65,28 @@ fn non_vide(s: Option<String>) -> Option<String> {
     s.map(|s| s.trim().to_string()).filter(|s| !s.is_empty())
 }
 
+/// Lien vers un site externe, toujours absolu : la FFVoile donne parfois `www.club.fr`
+/// sans `http://`, que le navigateur prendrait pour un chemin relatif de la page.
+/// Seuls les liens web passent (ni `javascript:`, ni `mailto:`, ni texte libre).
+pub fn lien_web(s: &str) -> Option<String> {
+    let s = s.trim();
+    let min = s.to_ascii_lowercase();
+    if min.starts_with("http://") || min.starts_with("https://") {
+        return Some(s.to_string());
+    }
+    if let Some(reste) = s.strip_prefix("//") {
+        return lien_web(reste).map(|l| l.replacen("http://", "https://", 1));
+    }
+    let hote = s.split(['/', '?', '#']).next().unwrap_or("");
+    let hote_valide = hote.contains('.') && !hote.starts_with('.') && !hote.ends_with('.')
+        && hote.chars().all(|c| c.is_ascii_alphanumeric() || c == '.' || c == '-');
+    hote_valide.then(|| format!("http://{s}"))
+}
+
+fn lien(s: Option<String>) -> Option<String> {
+    s.and_then(|s| lien_web(&s))
+}
+
 pub fn parse_annees(json: &str) -> Result<Vec<i32>> {
     #[derive(Deserialize)]
     struct A {
@@ -169,14 +191,14 @@ pub fn parse_competition(json: &str) -> Result<CompetitionInfo> {
     }
     let c: Comp = serde_json::from_str(json).context("compétition")?;
     let adr = c.club.and_then(|c| c.adresse);
-    let site = non_vide(c.contact.and_then(|c| c.site_web)).or(non_vide(c.site_inscription));
+    let site = lien(c.contact.and_then(|c| c.site_web)).or(lien(c.site_inscription));
     Ok(CompetitionInfo {
         plan_deau: non_vide(c.plan_deau),
         club_adresse: adr.as_ref().and_then(|a| non_vide(a.adresse.clone())),
         club_ville: adr.as_ref().and_then(|a| non_vide(a.ville.clone())),
         club_cp: adr.and_then(|a| non_vide(a.code_postal)),
         site,
-        avis_de_course: non_vide(c.site_avis_de_course),
+        avis_de_course: lien(c.site_avis_de_course),
     })
 }
 
