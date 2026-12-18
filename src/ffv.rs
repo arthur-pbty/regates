@@ -83,6 +83,19 @@ pub fn lien_web(s: &str) -> Option<String> {
     hote_valide.then(|| format!("http://{s}"))
 }
 
+/// Lien d'un organisateur, sans les adresses mortes que la FFVoile publie encore :
+/// remplacé par la bonne adresse si elle existe, retiré sinon.
+pub fn lien_organisateur(s: &str) -> Option<String> {
+    let l = lien_web(s)?;
+    let hote = l.split("//").nth(1).unwrap_or("").split(['/', '?', '#']).next().unwrap_or("").to_ascii_lowercase();
+    match hote.as_str() {
+        "www.gpen.fr" | "gpen.fr" => Some("https://agpen.fr/".to_string()),
+        "www.cvcl.r" | "cvcl.r" => Some("http://www.cvcl.fr".to_string()),
+        "cfj2021.ffvoile.fr" => None,
+        _ => Some(l),
+    }
+}
+
 fn lien(s: Option<String>) -> Option<String> {
     s.and_then(|s| lien_web(&s))
 }

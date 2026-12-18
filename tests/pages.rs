@@ -170,7 +170,7 @@ fn mes_sites(html: &str) -> Vec<String> {
 
 #[test]
 fn mes_sites_et_theme_clair() {
-    let attendu = ["https://arthurp.fr", "https://portfolio.arthurp.fr", "COURANT", "https://sailstats.arthurp.fr", "https://devstats.arthurp.fr", "https://homelab.arthurp.fr", "https://links.arthurp.fr", "https://contact.arthurp.fr", "https://clock.arthurp.fr"];
+    let attendu = ["https://arthurp.fr", "https://portfolio.arthurp.fr", "COURANT", "https://sailstats.arthurp.fr", "https://devstats.arthurp.fr", "https://homelab.arthurp.fr", "https://links.arthurp.fr", "https://contact.arthurp.fr", "https://clock.arthurp.fr", "https://gant.arthurp.fr", "https://plugins.arthurp.fr"];
     let s = site();
     assert_eq!(mes_sites(&s.accueil), attendu);
     assert!(s.accueil.contains(r##"href="#mes-sites""##), "bouton « Tous mes sites » absent");
@@ -206,7 +206,7 @@ fn versions_anglaises() {
         assert!(p.contains(attendu), "absent de la page anglaise : {attendu}");
     }
     assert_eq!(s.regates_en.len(), s.regates.len());
-    let attendu = ["https://arthurp.fr/en", "https://portfolio.arthurp.fr/en", "COURANT", "https://sailstats.arthurp.fr/en", "https://devstats.arthurp.fr/en", "https://homelab.arthurp.fr/en", "https://links.arthurp.fr/en", "https://contact.arthurp.fr/en", "https://clock.arthurp.fr/en"];
+    let attendu = ["https://arthurp.fr/en", "https://portfolio.arthurp.fr/en", "COURANT", "https://sailstats.arthurp.fr/en", "https://devstats.arthurp.fr/en", "https://homelab.arthurp.fr/en", "https://links.arthurp.fr/en", "https://contact.arthurp.fr/en", "https://clock.arthurp.fr/en", "https://gant.arthurp.fr/en", "https://plugins.arthurp.fr/en"];
     assert_eq!(mes_sites(a), attendu);
     assert!(s.accueil.contains(r#"href="/en/" hreflang="en""#), "bouton EN absent de l'accueil français");
     assert!(s.sitemap.contains(&format!("<loc>https://regates.arthurp.fr/en/regates/{GPEN}/</loc>")));

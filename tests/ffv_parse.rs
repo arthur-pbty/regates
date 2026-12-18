@@ -95,3 +95,11 @@ fn liens_des_organisateurs_toujours_absolus() {
     assert_eq!(lien_web("pas un site"), None);
     assert_eq!(lien_web("/chemin/relatif"), None);
 }
+
+#[test]
+fn liens_morts_des_organisateurs_corriges_ou_retires() {
+    assert_eq!(lien_organisateur("www.gpen.fr").as_deref(), Some("https://agpen.fr/"));
+    assert_eq!(lien_organisateur("http://www.cvcl.r").as_deref(), Some("http://www.cvcl.fr"));
+    assert_eq!(lien_organisateur("https://cfj2021.ffvoile.fr/"), None);
+    assert_eq!(lien_organisateur("https://www.agpen.fr").as_deref(), Some("https://www.agpen.fr"));
+}
