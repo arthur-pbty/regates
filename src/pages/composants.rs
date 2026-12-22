@@ -209,6 +209,7 @@ pub fn gabarit(p: Page, contenu: Markup) -> String {
                 @if p.carte { link rel="stylesheet" href=(crate::assets::url("vendor/leaflet/leaflet.css")); }
             }
             body {
+                a.skip-link href="#contenu" { (l.t("Aller au contenu principal", "Skip to main content")) }
                 header.topbar {
                     a.brand href=(l.site("https://portfolio.arthurp.fr")) { "Arthur " b { "Puechberty." } }
                     a.brand-outil href=(accueil) { (l.t("/ Régates", "/ Regattas")) }
