@@ -106,7 +106,7 @@ pub fn page(cache: &Cache, contenu: &Contenu, entries: &[Entry], href: &dyn Fn(&
                     div {
                         p { b { (phrase) } (l.t(" Les résultats officiels de la FFVoile, avec le lieu et la météo de chaque course.", " Official results from the FFVoile (French Sailing Federation), with the venue and weather of each race.")) }
                         dl.faits {
-                            div { dt { (l.t("Bateaux", "Boats")) } dd { (classes.join(" · ")) } }
+                            div { dt { (l.t("Bateaux", "Boats")) } dd { (classes.iter().map(|b| b.replace(' ', "\u{a0}")).collect::<Vec<_>>().join(" · ")) } }
                             @if !roles.is_empty() { div { dt { (l.t("Rôles à bord", "Roles on board")) } dd { (roles.join(" · ")) } } }
                             div { dt { "Club" } dd { (p.club) " · " (p.ligue) } }
                         }

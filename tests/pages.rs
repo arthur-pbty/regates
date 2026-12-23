@@ -39,13 +39,15 @@ fn accueil() {
     assert!(!s.accueil.contains("de france"), "France sans majuscule");
     assert!(s.accueil.contains("en championnat de France"));
     assert!(s.accueil.contains(&format!("/regates/{GPEN}/")));
+    let bateaux = s.accueil.split("<dt>Bateaux</dt><dd>").nth(1).unwrap().split("</dd>").next().unwrap();
+    assert!(bateaux.split("\u{a0}· ").all(|b| !b.contains(' ')), "un nom de bateau peut être coupé en deux : {bateaux}");
 }
 
 #[test]
 fn page_d_une_regate() {
     let s = site();
     let p = &s.regates[GPEN];
-    for attendu in ["1er sur 15 bateaux", "Équipier", "Hydrophobic", "title=\"Disqualifié\"", "https://regates.ffvoile.fr/epreuves/289686/resultats/", "Rade de Brest", "https://www.agpen.fr", "Source : FFVoile"] {
+    for attendu in ["1er sur 15 bateaux", "Équipier", "Hydrophobic", "title=\"Disqualifié\"", "https://regates.ffvoile.fr/epreuves/289686/resultats/", "Rade de Brest", "https://www.agpen.fr", "Source\u{a0}: FFVoile"] {
         assert!(p.contains(attendu), "absent : {attendu}");
     }
 }

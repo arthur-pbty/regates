@@ -246,7 +246,7 @@ pub fn gabarit(p: Page, contenu: Markup) -> String {
             }
         }
     };
-    doc.into_string()
+    crate::langue::insecables(&doc.into_string())
 }
 
 /// Données structurées schema.org, échappées comme `json_script`.
