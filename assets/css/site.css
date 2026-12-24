@@ -115,13 +115,34 @@ h3{font-size:1.2rem;margin-top:1.5em}
 .top{font-family:var(--mono);font-size:.75rem;background:var(--yellow);color:#1e252b;padding:2px 8px;align-self:flex-start}
 
 /* Progression */
-.progression{width:100%;height:auto;margin:8px 0;background:var(--panel);border:1px solid var(--line)}
-.progression .grille{stroke:var(--line);stroke-opacity:.15}
-.progression .axe,.progression .annee{font:12px var(--mono);fill:var(--muted);text-anchor:end}
-.progression .annee{text-anchor:middle}
-.progression .courbe{fill:none;stroke:var(--accent);stroke-width:3}
-.progression .point{fill:var(--bg);stroke:var(--accent);stroke-width:3}
-.progression .etiquette{font:600 12px var(--sans);fill:var(--text);text-anchor:middle}
+.figure{margin:8px 0;container-type:inline-size}
+/* Le dessin s'étire avec l'écran, le texte garde sa taille ; hauteurs et marges : voir les constantes de graphiques.rs */
+.graphe{display:block;box-sizing:border-box;width:100%;height:210px;height:clamp(180px,35cqi,340px);padding:26px 22px 30px 64px;overflow:visible;background:var(--panel);border:1px solid var(--line)}
+.graphe .grille{stroke:var(--line);stroke-opacity:.15}
+.graphe .axe,.graphe .etiquette{font:12px var(--mono);fill:var(--muted);text-anchor:end}
+.graphe .etiquette{text-anchor:middle}
+.graphe .courbe{stroke:var(--accent);stroke-width:2.5;stroke-linecap:round}
+.graphe .point{fill:var(--bg);stroke:var(--accent);stroke-width:2.5}
+.graphe .etiquette-point{font:600 12px var(--sans);fill:var(--text);text-anchor:middle;paint-order:stroke;stroke:var(--panel);stroke-width:4px;stroke-linejoin:round}
+.graphe .debut{text-anchor:start}.graphe .fin{text-anchor:end}
+/* Textes affichés seulement à partir d'une largeur de graphique : ils ne se touchent jamais */
+.graphe .d{display:none}
+@container (min-width:290px){.graphe .d290{display:inline}}
+@container (min-width:310px){.graphe .d310{display:inline}}
+@container (min-width:325px){.graphe .d325{display:inline}}
+@container (min-width:340px){.graphe .d340{display:inline}}
+@container (min-width:360px){.graphe .d360{display:inline}}
+@container (min-width:400px){.graphe .d400{display:inline}}
+@container (min-width:440px){.graphe .d440{display:inline}}
+@container (min-width:500px){.graphe .d500{display:inline}}
+@container (min-width:540px){.graphe .d540{display:inline}}
+@container (min-width:590px){.graphe .d590{display:inline}}
+@container (min-width:680px){.graphe .d680{display:inline}}
+@container (min-width:740px){.graphe .d740{display:inline}}
+@container (min-width:860px){.graphe .d860{display:inline}}
+@container (min-width:1000px){.graphe .d1000{display:inline}}
+@container (min-width:1200px){.graphe .d1200{display:inline}}
+@container (min-width:860px){.graphe{padding-left:76px}.graphe .axe,.graphe .etiquette,.graphe .etiquette-point{font-size:14px}}
 .par-bateau{list-style:none;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:8px}
 .par-bateau li{padding:10px 12px;border:1px solid var(--line)}
 
@@ -196,8 +217,11 @@ h3{font-size:1.2rem;margin-top:1.5em}
   .brand-outil{margin-left:-4px}
   .topbar-actions{margin-left:auto}
   .resultat,.deux{grid-template-columns:1fr}
-  .ligne{grid-template-columns:minmax(48px,max-content) 1fr}
-  .ligne-niveau,.ligne-sur{grid-column:2;justify-self:start}
+  .ligne{grid-template:auto 1fr auto/minmax(48px,max-content) 1fr;gap:0 14px;align-items:start}
+  .ligne-place{line-height:1.15}
+  .ligne-sur{grid-area:2/1;text-align:left;white-space:nowrap}
+  .ligne-corps{grid-area:1/2/3/3}
+  .ligne-niveau{grid-area:3/2;justify-self:start;margin-top:8px}
 }
 
 /* Mes sites (bloc commun, référence : plan harmonisation-sites du dépôt portfolio) */
@@ -268,6 +292,8 @@ h3{font-size:1.2rem;margin-top:1.5em}
 .chiffre{flex:1 1 160px;min-width:0;container-type:inline-size;border-width:5px 1px 1px;border-style:solid;border-right-color:var(--line);border-bottom-color:var(--line);border-left-color:var(--line);margin:0 -1px -1px 0}
 #chiffres .chiffre{flex-basis:30%}
 @media (max-width:560px){#chiffres .chiffre{flex-basis:40%}}
+@media (max-width:389px){.chiffre{padding-inline:12px}.chiffre span{letter-spacing:.02em}}
+@media (max-width:350px){.chiffre{padding-inline:8px}.chiffre span{letter-spacing:0}}
 .chiffre b{font-size:min(24cqi,clamp(2.4rem,5vw,3.6rem))}
 /* Quatre cases : deux par deux plutôt que trois plus une */
 @media (max-width:760px){.chiffres:has(>.chiffre:nth-child(4):last-child) .chiffre{flex-basis:40%}}

@@ -158,7 +158,7 @@ fn mes_sites(html: &str) -> Vec<String> {
     let bloc = &html[debut..fin];
     let mut vus = Vec::new();
     let mut i = 0;
-    while let Some(p) = bloc[i..].find(|c| c == 'h' || c == 'a') {
+    while let Some(p) = bloc[i..].find(['h', 'a']) {
         let r = &bloc[i + p..];
         if let Some(u) = r.strip_prefix(r#"href=""#) {
             vus.push(u[..u.find('"').unwrap()].trim_end_matches('/').to_string());
