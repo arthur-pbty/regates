@@ -285,6 +285,7 @@ h3{font-size:1.2rem;margin-top:1.5em}
   .legal h1,.legal .title-row h1{font-size:clamp(28px,9.6vw,38px)}
 }
 @media screen{.index-mark,.page-meta span:last-child{white-space:nowrap}}
+@media screen{.section-top{gap:16px}.section-top .kicker{text-wrap:balance}}
 /* En-tête : le menu s'efface avant de pousser les boutons hors de l'écran */
 @media (max-width:1000px){.topbar nav{display:none}.topbar-actions{margin-left:auto}}
 /* Cases de chiffres : plus de fond noir derrière les cases vides, la dernière rangée remplit la largeur, et le nombre suit la largeur de sa case */
